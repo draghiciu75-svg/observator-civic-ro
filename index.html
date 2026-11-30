@@ -1,0 +1,2842 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observator Civic — Mărturii Anonime & Petiție împotriva Abuzurilor Poliției</title>
+  <meta name="description" content="Platformă civică independentă pentru documentarea anonimă a abuzurilor de putere și a intimidării psihologice, în vederea unei petiții naționale și internaționale." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+/* =========================================================
+   OBSERVATOR CIVIC — MONITORIZARE ABUZURI & PETIȚIE RO / UE
+   Editorial Documentary & Human Rights Design System
+   ========================================================= */
+
+:root {
+  --paper: #FAF9F6;
+  --paper-tinted: #F1EFEA;
+  --surface: #FFFFFF;
+  --ink: #0E131D;
+  --ink-2: #182132;
+  --text: #141A24;
+  --text-muted: #4E596C;
+  --text-soft: #737E91;
+
+  --crimson: #C81E1E;
+  --crimson-hover: #A61515;
+  --crimson-soft: rgba(200, 30, 30, 0.09);
+  --steel: #1E3A5F;
+  --steel-soft: rgba(30, 58, 95, 0.09);
+  --green: #0F766E;
+  --green-soft: rgba(15, 118, 110, 0.11);
+
+  --border: rgba(14, 19, 29, 0.12);
+  --border-strong: rgba(14, 19, 29, 0.22);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 2px 10px rgba(14, 19, 29, 0.05);
+  --shadow-md: 0 12px 30px rgba(14, 19, 29, 0.08);
+
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--paper);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.container {
+  width: min(1180px, calc(100% - 2.4rem));
+  margin-inline: auto;
+}
+
+/* =========================================================
+   MASTHEAD / NAVIGATION
+   ========================================================= */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(14, 19, 29, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #FAF9F6;
+  padding: 0.78rem 0;
+}
+
+.masthead-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+}
+
+.brand-emblem {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-copy strong {
+  font-size: 0.96rem;
+  letter-spacing: 0.08em;
+}
+
+.brand-copy span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: #B4BCCB;
+  letter-spacing: 0.08em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(250, 249, 246, 0.82);
+  padding: 0.42rem 0.68rem;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+}
+
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.lang-switch {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: #B4BCCB;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.lang-btn.active {
+  background: #FAF9F6;
+  color: var(--ink);
+}
+
+.btn-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(220, 38, 38, 0.45);
+  background: rgba(220, 38, 38, 0.16);
+  color: #FCA5A5;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.42rem 0.82rem;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-exit:hover {
+  background: var(--crimson);
+  color: #FFFFFF;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  font-weight: 600;
+  padding: 0.78rem 1.35rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+.btn-sm {
+  padding: 0.52rem 0.95rem;
+  font-size: 0.84rem;
+}
+
+.btn-lg {
+  padding: 0.95rem 1.6rem;
+  font-size: 0.98rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-crimson {
+  background: var(--crimson);
+  color: #FFFFFF;
+}
+
+.btn-crimson:hover {
+  background: var(--crimson-hover);
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: #FAF9F6;
+}
+
+.btn-dark:hover {
+  background: #1F293B;
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  border-color: var(--ink);
+  background: rgba(14, 19, 29, 0.04);
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FAF9F6;
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+  background: rgba(14, 19, 29, 0.05);
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  background: linear-gradient(168deg, #0B0F17 0%, #141C2B 100%);
+  color: #FAF9F6;
+  padding: 5.2rem 0 4.4rem;
+  overflow: hidden;
+  border-bottom: 3px solid var(--crimson);
+}
+
+.hero-rule-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 42px;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 920px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #D5DCE8;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.42rem 0.88rem;
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+}
+
+.signal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #EF4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.24);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.55rem, 5.2vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: #FCA5A5;
+  padding-right: 0.06em;
+}
+
+.hero-lead {
+  font-size: clamp(1.04rem, 1.5vw, 1.18rem);
+  color: rgba(250, 249, 246, 0.84);
+  max-width: 64ch;
+  margin: 0 0 2rem;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 2.8rem;
+}
+
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 1.8rem;
+}
+
+.trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.trust-icon {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.trust-item strong {
+  display: block;
+  font-size: 0.94rem;
+  margin-bottom: 0.2rem;
+}
+
+.trust-item p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: rgba(250, 249, 246, 0.72);
+}
+
+/* =========================================================
+   SECTIONS & CARDS
+   ========================================================= */
+.section {
+  padding: 4.6rem 0;
+}
+
+.section-tinted {
+  background: var(--paper-tinted);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-head {
+  max-width: 740px;
+  margin-bottom: 2.4rem;
+}
+
+.section-head-split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.2rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--crimson);
+  margin-bottom: 0.55rem;
+}
+
+.eyebrow-sm {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--steel);
+  margin-bottom: 0.45rem;
+}
+
+.eyebrow-light {
+  color: #FCA5A5;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.14;
+  margin: 0 0 0.7rem;
+}
+
+.section-desc {
+  font-size: 1.02rem;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 62ch;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.8rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.mono-muted {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-soft);
+}
+
+/* =========================================================
+   FOUNDER TESTIMONY SECTION (CONSTANTIN DANIEL)
+   ========================================================= */
+.section-story {
+  background: var(--paper-tinted);
+  border-bottom: 1px solid var(--border);
+}
+
+.story-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--crimson);
+  border-radius: var(--radius-lg);
+  padding: 2.1rem;
+  box-shadow: var(--shadow-md);
+}
+
+.story-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.story-quote {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.16rem, 1.85vw, 1.4rem);
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.story-signature {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.8rem;
+}
+
+.story-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #FAF9F6;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.story-signature strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.story-signature span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.story-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+
+.tl-step {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.05rem;
+}
+
+.tl-time {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--crimson);
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.tl-step strong {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.28;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+
+.tl-step p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.story-cta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: var(--ink);
+  color: #FAF9F6;
+  border-radius: 12px;
+  padding: 1.1rem 1.35rem;
+}
+
+.story-cta-strip p {
+  margin: 0;
+  font-size: 0.9rem;
+  max-width: 64ch;
+  color: rgba(250, 249, 246, 0.88);
+}
+
+/* =========================================================
+   STEP 1: REPORT FORM & ASIDE
+   ========================================================= */
+.report-layout {
+  display: grid;
+  grid-template-columns: 1.32fr 0.68fr;
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.safety-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  background: var(--steel-soft);
+  border-left: 4px solid var(--steel);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+.safety-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.safety-box strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+
+.safety-box p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.structured-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.field input,
+.field select,
+.field textarea,
+.archive-toolbar input,
+.archive-toolbar select {
+  width: 100%;
+  padding: 0.72rem 0.92rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--paper);
+  color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field select,
+.archive-toolbar select {
+  min-height: 46px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.archive-toolbar input:focus,
+.archive-toolbar select:focus {
+  outline: none;
+  border-color: var(--steel);
+  box-shadow: 0 0 0 3px var(--steel-soft);
+  background: #FFFFFF;
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.checkbox-field input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--crimson);
+  flex-shrink: 0;
+}
+
+.receipt-box {
+  background: var(--green-soft);
+  border: 1.5px solid var(--green);
+  border-radius: var(--radius-md);
+  padding: 1.6rem;
+}
+
+.receipt-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--green);
+  background: #FFFFFF;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.receipt-box h3 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  margin: 0 0 0.6rem;
+}
+
+.mono-code {
+  font-family: var(--font-mono);
+  color: var(--crimson);
+}
+
+.receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.15rem;
+}
+
+.evidence-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.aside-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  line-height: 1.22;
+  margin: 0 0 0.85rem;
+}
+
+.checklist {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.checklist strong {
+  color: var(--text);
+}
+
+.aside-dark {
+  background: var(--ink);
+  color: #FAF9F6;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.aside-dark p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(250, 249, 246, 0.8);
+}
+
+/* =========================================================
+   STEP 2: STATS & ARCHIVE
+   ========================================================= */
+.export-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.kpi-value {
+  font-family: var(--font-mono);
+  font-size: 1.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.kpi-crimson {
+  color: var(--crimson);
+}
+
+.chart-card {
+  margin-bottom: 1.6rem;
+}
+
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.chart-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.category-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 290px 1fr 48px;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.86rem;
+}
+
+.bar-label {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--paper-tinted);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--steel), var(--crimson));
+  transition: width 0.4s ease;
+}
+
+.bar-count {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+.archive-toolbar {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 0.85rem;
+  margin-bottom: 1.4rem;
+}
+
+.testimonies-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.testimony-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.testimony-card.real-entry {
+  border-left: 4px solid var(--crimson);
+}
+
+.testimony-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.case-id {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+}
+
+.badge-sample {
+  background: var(--paper-tinted);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.badge-real {
+  background: var(--crimson-soft);
+  color: var(--crimson);
+}
+
+.badge-cat {
+  background: var(--steel-soft);
+  color: var(--steel);
+}
+
+.testimony-submeta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-soft);
+  margin-bottom: 0.75rem;
+}
+
+.testimony-body {
+  font-size: 0.93rem;
+  color: var(--text);
+  margin: 0 0 0.85rem;
+  white-space: pre-line;
+}
+
+.testimony-impact {
+  font-size: 0.82rem;
+  background: var(--paper-tinted);
+  padding: 0.55rem 0.78rem;
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+
+.testimony-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+.solidarity-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.solidarity-btn:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+.solidarity-btn.active {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #FFFFFF;
+}
+
+/* =========================================================
+   STEP 3: PETITION SIGNER & BILINGUAL DOSSIER
+   ========================================================= */
+.petition-layout {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.sign-progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.sign-progress-head strong {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  color: var(--crimson);
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--paper-tinted);
+  overflow: hidden;
+  margin-bottom: 1.4rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--steel), var(--crimson));
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.sign-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  margin: 0 0 1rem;
+}
+
+.recent-signers {
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.signers-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.signer-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--paper-tinted);
+  border: 1px solid var(--border);
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  color: var(--text-muted);
+}
+
+.dossier-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.dossier-tabs {
+  display: inline-flex;
+  background: var(--paper-tinted);
+  padding: 4px;
+  border-radius: 10px;
+  gap: 4px;
+}
+
+.dossier-tab {
+  border: none;
+  background: transparent;
+  padding: 0.5rem 0.85rem;
+  border-radius: 7px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.dossier-tab.active {
+  background: #FFFFFF;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.dossier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.petition-paper {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.8rem;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  max-height: 620px;
+  overflow-y: auto;
+}
+
+.petition-paper h4 {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  line-height: 1.25;
+  margin: 0 0 0.85rem;
+  color: var(--ink);
+}
+
+.petition-paper h5 {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--steel);
+  margin: 1.25rem 0 0.45rem;
+}
+
+.petition-paper p,
+.petition-paper li {
+  color: var(--text);
+}
+
+.petition-paper ol,
+.petition-paper ul {
+  padding-left: 1.3rem;
+}
+
+/* =========================================================
+   STEP 4: LEGAL RESOURCES GRID
+   ========================================================= */
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.resource-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.resource-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  line-height: 1.24;
+  margin: 0.45rem 0 0.5rem;
+}
+
+.resource-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.resource-link {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--steel);
+}
+
+.resource-link:hover {
+  color: var(--crimson);
+  text-decoration: underline;
+}
+
+/* =========================================================
+   FOOTER & TOASTS
+   ========================================================= */
+.site-footer {
+  background: var(--ink);
+  color: rgba(250, 249, 246, 0.75);
+  padding: 2.5rem 0;
+  font-size: 0.85rem;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-inner p {
+  margin: 0;
+  max-width: 72ch;
+}
+
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toast {
+  background: var(--ink);
+  color: #FAF9F6;
+  border-left: 4px solid var(--crimson);
+  padding: 0.8rem 1.15rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.28);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1024px) {
+  .report-layout,
+  .petition-layout,
+  .resources-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .story-timeline,
+  .kpi-grid,
+  .testimonies-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+
+  .trust-strip,
+  .story-timeline,
+  .grid-2,
+  .kpi-grid,
+  .archive-toolbar,
+  .testimonies-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bar-row {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+
+  .bar-count {
+    text-align: left;
+  }
+
+  .card {
+    padding: 1.3rem;
+  }
+}
+
+/* =========================================================
+   PRINT / PDF STYLES FOR FORMAL PETITION EXPORT
+   ========================================================= */
+@media print {
+  .masthead,
+  .hero,
+  #marturia-mea,
+  #raporteaza,
+  #arhiva,
+  .sign-card,
+  .dossier-toolbar,
+  #resurse,
+  .site-footer,
+  .toast-container,
+  #petitie .section-head {
+    display: none !important;
+  }
+
+  body, .section, .container, .petition-layout, .dossier-card, .petition-paper {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Top Editorial Masthead -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="#top" class="brand" aria-label="Observator Civic Acasă">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="8" fill="#111827"/>
+            <path d="M16 6L25 10V16.5C25 21.8 21.1 25.5 16 27C10.9 25.5 7 21.8 7 16.5V10L16 6Z" stroke="#FAF9F6" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="16" cy="16" r="3" fill="#DC2626"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong data-i18n="brandName">OBSERVATOR CIVIC</strong>
+          <span data-i18n="brandSub">MONITORIZARE ABUZURI • ROMÂNIA</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigație principală">
+        <a href="#marturia-mea" data-i18n="navStory">Mărturia Inițiatorului</a>
+        <a href="#raporteaza" data-i18n="navReport">Raportează Anonim</a>
+        <a href="#arhiva" data-i18n="navArchive">Arhiva Mărturiilor</a>
+        <a href="#petitie" data-i18n="navPetition">Petiție RO & UE</a>
+        <a href="#resurse" data-i18n="navResources">Unde Reclami Legal</a>
+      </nav>
+
+      <div class="masthead-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="ro">RO</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" id="quick-exit-btn" class="btn-exit" title="Închide rapid pagina și redirecționează spre Google">
+          <span aria-hidden="true">✕</span>
+          <span data-i18n="quickExit">Ieșire rapidă</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-rule-grid" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-eyebrow">
+          <span class="signal-dot" aria-hidden="true"></span>
+          <span data-i18n="heroPill">Inițiativă civică pornită de Constantin Daniel • 100% Anonim pentru cetățeni</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n-html="heroTitle">
+          Nu ești singur.<br />Spune <em>anonim</em> ce ți s-a întâmplat.
+        </h1>
+
+        <p class="hero-lead" data-i18n-html="heroDesc">
+          Am creat această platformă după ce am fost personal supus unui abuz de putere și presiuni psihologice la Aeroportul Otopeni pe 22.07.2026.
+          Dacă ai trecut prin intimidare, reținere abuzivă sau teroare psihică din partea poliției, mărturia ta anonimă contează pentru
+          <strong>petiția națională și internațională</strong>.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#raporteaza" class="btn btn-crimson btn-lg" data-i18n="heroCtaPrimary">Depune o mărturie anonimă</a>
+          <a href="#marturia-mea" class="btn btn-outline-light btn-lg" data-i18n="heroCtaSecondary">Citește ce mi s-a întâmplat</a>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <span class="trust-icon">🔒</span>
+            <div>
+              <strong data-i18n="trust1Title">100% Anonim</strong>
+              <p data-i18n="trust1Desc">Nu cerem nume real, CNP, telefon sau adresă de domiciliu.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">⚖️</span>
+            <div>
+              <strong data-i18n="trust2Title">Faptic & Protejat</strong>
+              <p data-i18n="trust2Desc">Ghidaj clar ca mărturia să aibă greutate juridică fără riscuri personale.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">🇪🇺</span>
+            <div>
+              <strong data-i18n="trust3Title">Petiție Națională + UE</strong>
+              <p data-i18n="trust3Desc">Generare automată de dosar în Română și Engleză (Avocatul Poporului, PETI, ONG-uri).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDER TESTIMONY: CONSTANTIN DANIEL -->
+    <section class="section section-story" id="marturia-mea">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="storyEyebrow">De ce am creat această platformă • Mărturia Inițiatorului</span>
+          <h2 class="section-title" data-i18n="storyTitle">Cazul meu — 22 iulie 2026, Aeroportul Otopeni</h2>
+          <p class="section-desc" data-i18n="storyIntro">
+            Nu am pornit acest site din teorie, ci dintr-o experiență directă de abuz de putere și teroare psihică. Refuz să tac și invit fiecare cetățean care a trecut prin situații similare să vorbească — în siguranță și anonim.
+          </p>
+        </div>
+
+        <div class="story-card">
+          <div class="story-meta-bar">
+            <span class="badge badge-real">CAZ INIȚIATOR • #CIV-2026-0001</span>
+            <span class="mono-muted">📍 Aeroportul Internațional Henri Coandă (Otopeni) • 📅 22.07.2026 • ⏱️ 11:00 – 18:30</span>
+          </div>
+
+          <blockquote class="story-quote" data-i18n="storyQuote">
+            „Pe 22.07.2026, la Aeroportul Otopeni, mă aflam cu o mașină în leasing de la firma din Germania la care lucram. Pentru că nu aveam asupra mea Cartea Verde, poliția mi-a ridicat ilegal plăcuțele de înmatriculare și actele mașinii, ținându-mă la control de la ora 11:00 până la 18:30 (cu o singură pauză de o oră). După ce mi-au luat permisul și documentele mașinii, au vrut să mă încătușeze și să mă ducă la secție. Când am întrebat pe ce motiv legal, au chemat încă 2 jandarmi și m-au încercuit toți 4 timp de o oră. Văzând că nu cedez presiunii, mi-au cerut numărul de telefon; am refuzat să îl dau, moment în care au urlat că «o să vină poliția acasă la tine și o să te ducă forțat la secție», după care au plecat.”
+          </blockquote>
+
+          <div class="story-signature">
+            <div class="story-avatar" aria-hidden="true">CD</div>
+            <div>
+              <strong data-i18n="storyAuthor">Constantin Daniel</strong>
+              <span data-i18n="storyAuthorRole">Inițiatorul platformei și al petiției civice • 22.07.2026, Otopeni</span>
+            </div>
+          </div>
+
+          <div class="story-timeline">
+            <div class="tl-step">
+              <span class="tl-time" data-i18n="tl1Time">11:00 — Otopeni</span>
+              <strong data-i18n="tl1Title">Ridicarea plăcuțelor și a actelor</strong>
+              <p data-i18n="tl1Text">Mașină în leasing din Germania; invocând lipsa Cărții Verzi fizice, poliția a ridicat numerele de înmatriculare, actele mașinii și permisul.</p>
+            </div>
+            <div class="tl-step">
+              <span class="tl-time" data-i18n="tl2Time">11:00 – 18:30</span>
+              <strong data-i18n="tl2Title">Reținere de 7 ore și jumătate</strong>
+              <p data-i18n="tl2Text">Ținut la control aproape întreaga zi (cu o singură pauză de o oră), în condiții de presiune continuă.</p>
+            </div>
+            <div class="tl-step">
+              <span class="tl-time" data-i18n="tl3Time">Încercuire — 1 oră</span>
+              <strong data-i18n="tl3Title">Tentativă de încătușare & 4 agenți</strong>
+              <p data-i18n="tl3Text">La întrebarea «pe ce motiv legal?», au mai fost aduși 2 jandarmi; 4 oameni în uniformă m-au încercuit timp de o oră.</p>
+            </div>
+            <div class="tl-step">
+              <span class="tl-time" data-i18n="tl4Time">Amenințări directe</span>
+              <strong data-i18n="tl4Title">Presiune pentru telefon & intimidare</strong>
+              <p data-i18n="tl4Text">După refuzul de a oferi numărul personal, au strigat că poliția va veni acasă pentru a mă duce forțat la secție.</p>
+            </div>
+          </div>
+
+          <div class="story-cta-strip">
+            <p data-i18n="storyCtaNote">Ai trecut și tu printr-un abuz, intimidare sau umilire din partea poliției? Adaugă-ți mărturia anonim mai jos — împreună nu mai putem fi ignorați.</p>
+            <a href="#raporteaza" class="btn btn-crimson btn-sm" data-i18n="heroCtaPrimary">Depune o mărturie anonimă</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1: ANONYMOUS TESTIMONY SUBMISSION -->
+    <section class="section" id="raporteaza">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="reportEyebrow">Pasul 1 • Mărturie Anonimă</span>
+          <h2 class="section-title" data-i18n="reportTitle">Povestește ce s-a întâmplat</h2>
+          <p class="section-desc" data-i18n="reportDesc">
+            Mărturia ta este înregistrată sub un cod anonim. Datele colectate susțin raportul statistic și petiția către instituțiile naționale și europene.
+          </p>
+        </div>
+
+        <div class="report-layout">
+          <div class="card report-card">
+            <!-- Safety Callout -->
+            <div class="safety-box">
+              <div class="safety-icon" aria-hidden="true">🛡️</div>
+              <div>
+                <strong data-i18n="safetyTitle">Recomandare importantă de siguranță și validitate juridică</strong>
+                <p data-i18n="safetyBody">
+                  Nu introduce CNP, adresa exactă de domiciliu sau date personale ale unor terți. Concentrează-te pe fapte concrete:
+                  dată, județ, comportamentul constatat și impactul psihic sau juridic asupra ta.
+                </p>
+              </div>
+            </div>
+
+            <!-- Netlify Forms compatible anonymous testimony form -->
+            <form
+              id="testimony-form"
+              name="marturie-anonima"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              class="structured-form"
+            >
+              <input type="hidden" name="form-name" value="marturie-anonima" />
+              <p hidden><label>Nu completa: <input name="bot-field" /></label></p>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="rep-category" data-i18n="lblCategory">Tipul abuzului *</label>
+                  <select id="rep-category" name="category" required></select>
+                </div>
+                <div class="field">
+                  <label for="rep-county" data-i18n="lblCounty">Județ / Regiune *</label>
+                  <select id="rep-county" name="county" required></select>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="rep-period" data-i18n="lblPeriod">Luna și anul incidentului *</label>
+                  <input type="month" id="rep-period" name="period" value="2026-11" required />
+                </div>
+                <div class="field">
+                  <label for="rep-unit" data-i18n="lblUnit">Structura implicată (general)</label>
+                  <select id="rep-unit" name="unit"></select>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="rep-complaint" data-i18n="lblComplaint">Ai depus o plângere oficială?</label>
+                  <select id="rep-complaint" name="complaintStatus"></select>
+                </div>
+                <div class="field">
+                  <label for="rep-alias" data-i18n="lblAlias">Pseudonim opțional (implicit: Cetățean Anonim)</label>
+                  <input type="text" id="rep-alias" name="alias" maxlength="40" placeholder="Ex: Cetățean Anonim / M.C." />
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="label-row">
+                  <label for="rep-summary" data-i18n="lblSummary">Descrierea faptică a incidentului *</label>
+                  <span id="char-count" class="mono-muted">0 / 2000</span>
+                </div>
+                <textarea
+                  id="rep-summary"
+                  name="summary"
+                  rows="5"
+                  required
+                  minlength="30"
+                  maxlength="2000"
+                  placeholder="Descrie cronologic și obiectiv ce s-a întâmplat: contextul, comportamentul abuziv sau presiunea psihologică exercitată, dacă au existat martori sau camere body-cam..."
+                ></textarea>
+              </div>
+
+              <div class="field">
+                <label for="rep-impact" data-i18n="lblImpact">Cum te-a afectat (psihic, emoțional, profesional sau juridic) *</label>
+                <input
+                  type="text"
+                  id="rep-impact"
+                  name="impact"
+                  required
+                  maxlength="220"
+                  placeholder="Ex: Anxietate severă, insomnie, teamă de represalii, prejudiciu financiar sau de imagine..."
+                />
+              </div>
+
+              <label class="checkbox-field">
+                <input type="checkbox" id="rep-consent" name="consent" required />
+                <span data-i18n="lblConsent">
+                  Sunt de acord ca această mărturie anonimizată să fie inclusă în arhiva civică și în dosarul petiției naționale și internaționale.
+                </span>
+              </label>
+
+              <button type="submit" class="btn btn-crimson btn-full" data-i18n="btnSubmitReport">
+                Trimite mărturia anonimă
+              </button>
+            </form>
+
+            <!-- Instant Receipt Box -->
+            <div id="report-receipt" class="receipt-box" hidden>
+              <div class="receipt-badge">✓ Mărturie înregistrată anonim</div>
+              <h3>Codul tău anonim de caz: <span id="receipt-code" class="mono-code">#CIV-2026-0000</span></h3>
+              <p>
+                Mărturia a fost adăugată în arhiva civică și în statisticile dosarului de petiție.
+                Îți recomandăm să descarci o copie datată pentru evidența ta personală sau pentru avocat.
+              </p>
+              <div class="receipt-actions">
+                <button type="button" id="download-receipt-btn" class="btn btn-dark btn-sm">Descarcă dovada mărturiei (.txt)</button>
+                <button type="button" id="copy-receipt-code" class="btn btn-outline btn-sm">Copiază codul</button>
+                <button type="button" id="submit-another-btn" class="btn btn-ghost btn-sm">Adaugă o altă mărturie</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side Checklist: How to preserve evidence -->
+          <aside class="evidence-aside">
+            <div class="card aside-card">
+              <span class="eyebrow-sm">Ghid de protecție</span>
+              <h3>Cum îți protejezi probele dacă ai trecut printr-un abuz</h3>
+              <ol class="checklist">
+                <li><strong>Notează imediat cronologia:</strong> data, ora exactă, locul și orice detaliu observat (număr autospecială, martori).</li>
+                <li><strong>Documentează impactul psihic sau fizic:</strong> un bilet de trimitere, consult psihologic sau certificat medico-legal (IML) are greutate juridică majoră.</li>
+                <li><strong>Cere număr de înregistrare:</strong> la orice plângere depusă la poliție sau Parchet, solicită dovada scrisă cu număr și dată.</li>
+                <li><strong>Depune direct la Parchet:</strong> plângerile pentru <em>purtare abuzivă</em> (art. 296 CP) și <em>abuz în serviciu</em> (art. 297 CP) se investighează de procuror, nu de secția implicată.</li>
+                <li><strong>Nu rămâne izolat:</strong> vorbește cu o persoană de încredere, un avocat sau un ONG de drepturile omului (ex. APADOR-CH).</li>
+              </ol>
+            </div>
+
+            <div class="card aside-card aside-dark">
+              <span class="eyebrow-sm eyebrow-light">Transparență</span>
+              <h3>Cum sunt folosite datele?</h3>
+              <p>
+                Nu vindem și nu dezvăluim identități. Mărturiile sunt agregate statistic pe județe și tipuri de abuzuri pentru a demonstra caracterul sistemic al fenomenului în fața
+                <strong>Avocatului Poporului</strong>, a <strong>Parlamentului României</strong> și a <strong>Comisiei PETI a Parlamentului European</strong>.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: LIVE STATISTICS & TESTIMONY ARCHIVE -->
+    <section class="section section-tinted" id="arhiva">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <span class="eyebrow" data-i18n="archiveEyebrow">Pasul 2 • Arhiva & Statistici Live</span>
+            <h2 class="section-title" data-i18n="archiveTitle">Mărturii colectate & tabloul abuzurilor</h2>
+            <p class="section-desc" data-i18n="archiveDesc">
+              Transparența și datele concrete fac o petiție imposibil de ignorat. Poți filtra cazurile sau exporta arhiva completă pentru dosarul oficial.
+            </p>
+          </div>
+          <div class="export-controls">
+            <button type="button" id="export-csv-btn" class="btn btn-outline btn-sm">⬇ Export CSV (Excel)</button>
+            <button type="button" id="export-json-btn" class="btn btn-outline btn-sm">⬇ Export JSON</button>
+          </div>
+        </div>
+
+        <!-- KPI Metrics Row -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="statTotalReports">Mărturii în arhivă</span>
+            <strong id="kpi-total" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="statUserReports">Mărturii reale depuse aici</span>
+            <strong id="kpi-real" class="kpi-value kpi-crimson">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="statCounties">Județe reprezentate</span>
+            <strong id="kpi-counties" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="statSignatures">Semnături petiție</span>
+            <strong id="kpi-signatures" class="kpi-value">0</strong>
+          </div>
+        </div>
+
+        <!-- Live Breakdown Bar Chart -->
+        <div class="card chart-card">
+          <div class="chart-header">
+            <h3>Distribuția mărturiilor după tipul abuzului</h3>
+            <span class="mono-muted">Actualizare automată în timp real</span>
+          </div>
+          <div id="category-bars" class="category-bars"></div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="archive-toolbar">
+          <input type="search" id="archive-search" placeholder="Caută după cuvânt cheie, județ sau impact..." />
+          <select id="archive-filter-cat" aria-label="Filtrează după tip"></select>
+          <select id="archive-filter-source" aria-label="Filtrează după sursă">
+            <option value="all">Toate (inclusiv exemple de format)</option>
+            <option value="real">Doar mărturii depuse de cetățeni</option>
+          </select>
+        </div>
+
+        <!-- Testimonies Grid -->
+        <div id="testimonies-grid" class="testimonies-grid"></div>
+      </div>
+    </section>
+
+    <!-- STEP 3: NATIONAL & INTERNATIONAL PETITION BUILDER -->
+    <section class="section" id="petitie">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="petitionEyebrow">Pasul 3 • Acțiune Colectivă Națională & Internațională</span>
+          <h2 class="section-title" data-i18n="petitionTitle">Petiție împotriva abuzurilor de putere și a intimidării psihologice</h2>
+          <p class="section-desc" data-i18n="petitionDesc">
+            Semnează petiția (chiar și doar cu inițiale afișate public) și descarcă automat textul oficial + dosarul statistic, în Română și Engleză.
+          </p>
+        </div>
+
+        <div class="petition-layout">
+          <!-- Left: Sign the Petition Form -->
+          <div class="card sign-card">
+            <div class="sign-progress-head">
+              <div>
+                <strong id="sig-count-display">1</strong> <span>semnături înregistrate</span>
+              </div>
+              <span class="mono-muted">Obiectiv etapă: 1.000</span>
+            </div>
+            <div class="progress-track">
+              <div id="sig-progress-bar" class="progress-fill" style="width: 4%"></div>
+            </div>
+
+            <h3>Susține și semnează petiția</h3>
+            <form
+              id="petition-sign-form"
+              name="petitie-semnatura"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              class="structured-form"
+            >
+              <input type="hidden" name="form-name" value="petitie-semnatura" />
+              <p hidden><label>Nu completa: <input name="bot-field" /></label></p>
+
+              <div class="field">
+                <label for="sig-name">Nume sau Inițiale *</label>
+                <input type="text" id="sig-name" name="signerName" required maxlength="60" placeholder="Ex: C.Z. sau Constantin Z." />
+              </div>
+
+              <div class="field">
+                <label for="sig-location">Județ / Țară *</label>
+                <select id="sig-location" name="signerLocation" required></select>
+              </div>
+
+              <div class="field">
+                <label for="sig-email">E-mail (opțional — strict pentru anunțul depunerii oficiale)</label>
+                <input type="email" id="sig-email" name="signerEmail" placeholder="nu va fi afișat public" />
+              </div>
+
+              <label class="checkbox-field">
+                <input type="checkbox" id="sig-anon-display" name="hideFullName" checked />
+                <span>Afișează public doar inițialele și județul (confidențialitate protejată).</span>
+              </label>
+
+              <button type="submit" class="btn btn-dark btn-full">Semnează petiția acum</button>
+            </form>
+
+            <div class="recent-signers">
+              <span class="mono-muted">Semnături recente:</span>
+              <div id="signers-pills" class="signers-pills"></div>
+            </div>
+          </div>
+
+          <!-- Right: Live Bilingual Formal Petition Document + Export -->
+          <div class="card dossier-card">
+            <div class="dossier-toolbar">
+              <div class="dossier-tabs" role="tablist">
+                <button type="button" class="dossier-tab active" data-doc-lang="ro">🇷🇴 Petiție Națională (RO)</button>
+                <button type="button" class="dossier-tab" data-doc-lang="en">🇪🇺 International Petition (EN)</button>
+              </div>
+              <div class="dossier-actions">
+                <button type="button" id="copy-petition-btn" class="btn btn-outline btn-sm">Copiază textul</button>
+                <button type="button" id="download-dossier-btn" class="btn btn-crimson btn-sm">⬇ Descarcă Dosar (.txt)</button>
+                <button type="button" id="print-dossier-btn" class="btn btn-dark btn-sm">🖨️ Print / PDF</button>
+              </div>
+            </div>
+
+            <div id="petition-preview" class="petition-paper"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: LEGAL & INTERNATIONAL CHANNELS -->
+    <section class="section section-tinted" id="resurse">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="resourcesEyebrow">Pasul 4 • Protecție & Canale Oficiale</span>
+          <h2 class="section-title" data-i18n="resourcesTitle">Unde poți depune oficial plângere și petiții</h2>
+          <p class="section-desc" data-i18n="resourcesDesc">
+            Pe lângă documentarea civică anonimă, iată instituțiile naționale și internaționale care au competență legală să investigheze abuzurile.
+          </p>
+        </div>
+
+        <div id="resources-grid" class="resources-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footerDisclaimer">
+        Observator Civic Independent — platformă de documentare civică și exercitare a dreptului constituțional la petiționare (Art. 51 Constituția României). Nu oferă consultanță juridică formală; mărturiile aparțin autorilor anonimi.
+      </p>
+      <span class="mono-muted">RO / EN • Drepturile Omului & Responsabilitate Instituțională</span>
+    </div>
+  </footer>
+
+  <script>
+(function() {
+// Date bilingve (RO / EN), categorii de abuzuri, județe și resurse oficiale
+const ABUSE_CATEGORIES = [
+  {
+    id: "psihologic",
+    ro: "Intimidare / Teroare psihologică",
+    en: "Intimidation / Psychological harassment"
+  },
+  {
+    id: "purtare-abuziva",
+    ro: "Purtare abuzivă (amenințări, jigniri, umilire)",
+    en: "Abusive conduct (threats, insults, humiliation)"
+  },
+  {
+    id: "abuz-serviciu",
+    ro: "Abuz în serviciu / Sancțiune sau reținere abuzivă",
+    en: "Abuse of office / Unlawful fine or detention"
+  },
+  {
+    id: "refuz-plangere",
+    ro: "Refuz de înregistrare a plângerii / Mușamalizare",
+    en: "Refusal to register a complaint / Cover-up"
+  },
+  {
+    id: "forta",
+    ro: "Forță fizică disproporționată",
+    en: "Disproportionate physical force"
+  },
+  {
+    id: "hartuire",
+    ro: "Hărțuire repetată / Controale abuzive",
+    en: "Repeated harassment / Targeted checks"
+  },
+  {
+    id: "drept-aparare",
+    ro: "Încălcarea dreptului la apărare sau informare",
+    en: "Denial of right to counsel or information"
+  }
+];
+
+const UNIT_TYPES = [
+  { id: "sectie-urbana", ro: "Secție urbană / municipală", en: "Urban / municipal station" },
+  { id: "politie-rutiera", ro: "Poliția Rutieră", en: "Traffic Police" },
+  { id: "post-rural", ro: "Post de poliție rural", en: "Rural police post" },
+  { id: "ordine-publica", ro: "Ordine publică / Intervenție", en: "Public order / patrol unit" },
+  { id: "politia-locala", ro: "Poliția Locală", en: "Local Police" },
+  { id: "alte-structuri", ro: "Altă structură / Nespecificat", en: "Other / Unspecified" }
+];
+
+const COMPLAINT_STATUSES = [
+  { id: "nu-teama", ro: "Nu (teamă / lipsă încredere)", en: "No (fear / lack of trust)" },
+  { id: "da-clasata", ro: "Da — fără răspuns sau clasată", en: "Yes — unanswered or dismissed" },
+  { id: "da-in-curs", ro: "Da — în curs de soluționare", en: "Yes — currently pending" },
+  { id: "intentionez", ro: "Urmează să depun plângere", en: "Planning to file a complaint" }
+];
+
+const ROMANIAN_COUNTIES = [
+  "București", "Alba", "Arad", "Argeș", "Bacău", "Bihor", "Bistrița-Năsăud",
+  "Botoșani", "Brașov", "Brăila", "Buzău", "Caraș-Severin", "Călărași", "Cluj",
+  "Constanța", "Covasna", "Dâmbovița", "Dolj", "Galați", "Giurgiu", "Gorj",
+  "Harghita", "Hunedoara", "Ialomița", "Iași", "Ilfov", "Maramureș", "Mehedinți",
+  "Mureș", "Neamț", "Olt", "Prahova", "Satu Mare", "Sălaj", "Sibiu", "Suceava",
+  "Teleorman", "Timiș", "Tulcea", "Vaslui", "Vâlcea", "Vrancea", "Diaspora / Nespecificat"
+];
+
+// Modele ilustrative marcate transparent ca „Exemplu de format”,
+// pentru ca vizitatorii să înțeleagă cum să redacteze o mărturie faptică, sigură și anonimă.
+const SAMPLE_TESTIMONIES = [
+  {
+    id: "#EX-001",
+    isSample: true,
+    category: "psihologic",
+    county: "București",
+    period: "2026-10",
+    unit: "sectie-urbana",
+    complaint: "nu-teama",
+    alias: "Cetățean Anonim",
+    summary: "Exemplu de redactare faptică: În urma unei sesizări depuse, am fost chemat în mod repetat fără citație scrisă și supus unor întrebări intimidante menite să mă determine să îmi retrag plângerea. Situația a produs anxietate severă și lipsă de somn, documentate ulterior medical.",
+    impact: "Stres psihologic sever, teamă de a mai apela la autorități",
+    solidarity: 14,
+    createdAt: "2026-11-12"
+  },
+  {
+    id: "#EX-002",
+    isSample: true,
+    category: "refuz-plangere",
+    county: "Cluj",
+    period: "2026-09",
+    unit: "ordine-publica",
+    complaint: "da-clasata",
+    alias: "Cetățean Anonim",
+    summary: "Exemplu de redactare faptică: După ce am solicitat înregistrarea unei plângeri scrise și un număr de înregistrare, agentul de serviciu a refuzat inițial primirea documentului și a ridicat tonul, insistând că «nu are rost». Numărul de înregistrare a fost eliberat abia după ce am menționat depunerea direct la Parchet.",
+    impact: "Îngrădirea accesului la justiție și pierderea încrederii instituționale",
+    solidarity: 11,
+    createdAt: "2026-11-18"
+  },
+  {
+    id: "#EX-003",
+    isSample: true,
+    category: "purtare-abuziva",
+    county: "Iași",
+    period: "2026-08",
+    unit: "politie-rutiera",
+    complaint: "intentionez",
+    alias: "Cetățean Anonim",
+    summary: "Exemplu de redactare faptică: În timpul unui control de rutină, mi s-a vorbit cu amenințări și expresii umilitoare în fața familiei, deși am cooperat integral și am prezentat toate actele. Camera corporală (body-cam) nu a fost pornită sau nu mi s-a comunicat dacă înregistrează.",
+    impact: "Umilire publică, stres emoțional asupra membrilor familiei",
+    solidarity: 9,
+    createdAt: "2026-11-24"
+  }
+];
+
+const LEGAL_RESOURCES = [
+  {
+    scope: "Național",
+    scopeEn: "National",
+    title: "Parchetul de pe lângă Judecătorie / Tribunal",
+    titleEn: "Public Prosecutor's Office (Parchet)",
+    desc: "Plângere penală directă pentru purtare abuzivă (art. 296 Cod Penal) sau abuz în serviciu (art. 297 Cod Penal). Depunerea direct la Parchet evită filtrarea de către aceeași secție de poliție.",
+    descEn: "Direct criminal complaint for abusive conduct (Art. 296 Criminal Code) or abuse of office (Art. 297). Filing directly with prosecutors avoids internal police station filtering.",
+    url: "https://www.mpublic.ro/",
+    urlLabel: "mpublic.ro"
+  },
+  {
+    scope: "Național",
+    scopeEn: "National",
+    title: "Avocatul Poporului (Ombudsman)",
+    titleEn: "Romanian Ombudsman (Avocatul Poporului)",
+    desc: "Primește petiții gratuite de la orice cetățean ale cărui drepturi și libertăți constituționale au fost încălcate de autoritățile publice, inclusiv structuri de ordine publică.",
+    descEn: "Receives free petitions from any citizen whose constitutional rights were violated by public authorities, including law enforcement.",
+    url: "https://avp.ro/",
+    urlLabel: "avp.ro"
+  },
+  {
+    scope: "Național",
+    scopeEn: "National",
+    title: "Direcția Generală Anticorupție (DGA)",
+    titleEn: "General Anti-Corruption Directorate (DGA)",
+    desc: "Linie telefonică gratuită 0800.806.806 pentru sesizarea faptelor de corupție sau șantaj comise de personalul MAI.",
+    descEn: "Toll-free hotline 0800.806.806 for reporting corruption or extortion involving Ministry of Internal Affairs personnel.",
+    url: "https://www.mai-dga.ro/",
+    urlLabel: "mai-dga.ro"
+  },
+  {
+    scope: "Internațional (UE)",
+    scopeEn: "International (EU)",
+    title: "Comisia pentru Petiții a Parlamentului European (PETI)",
+    titleEn: "European Parliament Committee on Petitions (PETI)",
+    desc: "Orice cetățean al UE poate depune online o petiție oficială (în română sau engleză) privind încălcări sistemice ale statului de drept și ale Cartei Drepturilor Fundamentale a UE.",
+    descEn: "Any EU citizen can submit an official online petition regarding systemic breaches of the rule of law and the EU Charter of Fundamental Rights.",
+    url: "https://www.europarl.europa.eu/petitions/ro/home",
+    urlLabel: "europarl.europa.eu/petitions"
+  },
+  {
+    scope: "Internațional (Consiliul Europei)",
+    scopeEn: "International (Council of Europe)",
+    title: "Curtea Europeană a Drepturilor Omului (CEDO) & CPT",
+    titleEn: "European Court of Human Rights (ECHR) & CPT",
+    desc: "CEDO analizează încălcările Art. 3 (tratamente inumane/degradante), Art. 6 și Art. 13 (după epuizarea căilor interne). Comitetul CPT monitorizează abuzurile și condițiile de reținere.",
+    descEn: "ECHR reviews violations of Art. 3 (degrading treatment), Art. 6 & Art. 13 after domestic remedies. The CPT monitors police misconduct and detention safeguards.",
+    url: "https://www.echr.coe.int/",
+    urlLabel: "echr.coe.int"
+  },
+  {
+    scope: "ONG Drepturile Omului",
+    scopeEn: "Human Rights NGO",
+    title: "APADOR-CH (Asociația pentru Apărarea Drepturilor Omului)",
+    titleEn: "APADOR-CH (Romanian Helsinki Committee)",
+    desc: "Organizație independentă cu experiență îndelungată în monitorizarea abuzurilor poliției din România, rapoarte internaționale și litigii strategice.",
+    descEn: "Independent NGO with decades of experience documenting police misconduct in Romania, publishing international reports and strategic litigation.",
+    url: "https://apador.org/",
+    urlLabel: "apador.org"
+  }
+];
+
+const UI_STRINGS = {
+  ro: {
+    brandName: "OBSERVATOR CIVIC",
+    brandSub: "MONITORIZARE ABUZURI • ROMÂNIA",
+    navStory: "Mărturia Inițiatorului",
+    navReport: "Raportează Anonim",
+    navArchive: "Arhiva Mărturiilor",
+    navPetition: "Petiție RO & UE",
+    navResources: "Unde Reclami Legal",
+    quickExit: "Ieșire rapidă",
+    heroPill: "Inițiativă civică pornită de Constantin Daniel • 100% Anonim pentru cetățeni",
+    heroTitle: "Nu ești singur.<br />Spune <em>anonim</em> ce ți s-a întâmplat.",
+    heroDesc: "Am creat această platformă după ce am fost personal supus unui abuz de putere și presiuni psihologice la Aeroportul Otopeni pe 22.07.2026. Dacă ai trecut prin intimidare, reținere abuzivă sau teroare psihică din partea poliției, mărturia ta anonimă contează pentru <strong>petiția națională și internațională</strong>.",
+    heroCtaPrimary: "Depune o mărturie anonimă",
+    heroCtaSecondary: "Citește ce mi s-a întâmplat",
+    storyEyebrow: "De ce am creat această platformă • Mărturia Inițiatorului",
+    storyTitle: "Cazul meu — 22 iulie 2026, Aeroportul Otopeni",
+    storyIntro: "Nu am pornit acest site din teorie, ci dintr-o experiență directă de abuz de putere și teroare psihică. Refuz să tac și invit fiecare cetățean care a trecut prin situații similare să vorbească — în siguranță și anonim.",
+    storyQuote: "„Pe 22.07.2026, la Aeroportul Otopeni, mă aflam cu o mașină în leasing de la firma din Germania la care lucram. Pentru că nu aveam asupra mea Cartea Verde, poliția mi-a ridicat ilegal plăcuțele de înmatriculare și actele mașinii, ținându-mă la control de la ora 11:00 până la 18:30 (cu o singură pauză de o oră). După ce mi-au luat permisul și documentele mașinii, au vrut să mă încătușeze și să mă ducă la secție. Când am întrebat pe ce motiv legal, au chemat încă 2 jandarmi și m-au încercuit toți 4 timp de o oră. Văzând că nu cedez presiunii, mi-au cerut numărul de telefon; am refuzat să îl dau, moment în care au urlat că «o să vină poliția acasă la tine și o să te ducă forțat la secție», după care au plecat.”",
+    storyAuthor: "Constantin Daniel",
+    storyAuthorRole: "Inițiatorul platformei și al petiției civice • 22.07.2026, Otopeni",
+    tl1Time: "11:00 — Otopeni",
+    tl1Title: "Ridicarea plăcuțelor și a actelor",
+    tl1Text: "Mașină în leasing din Germania; invocând lipsa Cărții Verzi fizice, poliția a ridicat numerele de înmatriculare, actele mașinii și permisul.",
+    tl2Time: "11:00 – 18:30",
+    tl2Title: "Reținere de 7 ore și jumătate",
+    tl2Text: "Ținut la control aproape întreaga zi (cu o singură pauză de o oră), în condiții de presiune continuă.",
+    tl3Time: "Încercuire — 1 oră",
+    tl3Title: "Tentativă de încătușare & 4 agenți",
+    tl3Text: "La întrebarea «pe ce motiv legal?», au mai fost aduși 2 jandarmi; 4 oameni în uniformă m-au încercuit timp de o oră.",
+    tl4Time: "Amenințări directe",
+    tl4Title: "Presiune pentru telefon & intimidare",
+    tl4Text: "După refuzul de a oferi numărul personal, au strigat că poliția va veni acasă pentru a mă duce forțat la secție.",
+    storyCtaNote: "Ai trecut și tu printr-un abuz, intimidare sau umilire din partea poliției? Adaugă-ți mărturia anonim mai jos — împreună nu mai putem fi ignorați.",
+    trust1Title: "100% Anonim",
+    trust1Desc: "Nu cerem nume real, CNP, telefon sau adresă de domiciliu.",
+    trust2Title: "Faptic & Protejat",
+    trust2Desc: "Ghidaj clar ca mărturia să aibă greutate juridică fără riscuri personale.",
+    trust3Title: "Petiție Națională + UE",
+    trust3Desc: "Generare automată de dosar în Română și Engleză (Avocatul Poporului, PETI, ONG-uri).",
+    reportEyebrow: "Pasul 1 • Mărturie Anonimă",
+    reportTitle: "Povestește ce s-a întâmplat",
+    reportDesc: "Mărturia ta este înregistrată sub un cod anonim. Datele colectate susțin raportul statistic și petiția către instituțiile naționale și europene.",
+    safetyTitle: "Recomandare importantă de siguranță și validitate juridică",
+    safetyBody: "Nu introduce CNP, adresa exactă de domiciliu sau date personale ale unor terți. Concentrează-te pe fapte concrete: dată, județ, comportamentul constatat și impactul psihic sau juridic asupra ta.",
+    lblCategory: "Tipul abuzului *",
+    lblCounty: "Județ / Regiune *",
+    lblPeriod: "Luna și anul incidentului *",
+    lblUnit: "Structura implicată (general)",
+    lblComplaint: "Ai depus o plângere oficială?",
+    lblAlias: "Pseudonim opțional (implicit: Cetățean Anonim)",
+    lblSummary: "Descrierea faptică a incidentului *",
+    lblImpact: "Cum te-a afectat (psihic, emoțional, profesional sau juridic) *",
+    lblConsent: "Sunt de acord ca această mărturie anonimizată să fie inclusă în arhiva civică și în dosarul petiției naționale și internaționale.",
+    btnSubmitReport: "Trimite mărturia anonimă",
+    archiveEyebrow: "Pasul 2 • Arhiva & Statistici Live",
+    archiveTitle: "Mărturii colectate & tabloul abuzurilor",
+    archiveDesc: "Transparența și datele concrete fac o petiție imposibil de ignorat. Poți filtra cazurile sau exporta arhiva completă pentru dosarul oficial.",
+    statTotalReports: "Mărturii în arhivă",
+    statUserReports: "Mărturii reale depuse aici",
+    statCounties: "Județe reprezentate",
+    statSignatures: "Semnături petiție",
+    petitionEyebrow: "Pasul 3 • Acțiune Colectivă Națională & Internațională",
+    petitionTitle: "Petiție împotriva abuzurilor de putere și a intimidării psihologice",
+    petitionDesc: "Semnează petiția (chiar și doar cu inițiale afișate public) și descarcă automat textul oficial + dosarul statistic, în Română și Engleză.",
+    resourcesEyebrow: "Pasul 4 • Protecție & Canale Oficiale",
+    resourcesTitle: "Unde poți depune oficial plângere și petiții",
+    resourcesDesc: "Pe lângă documentarea civică anonimă, iată instituțiile naționale și internaționale care au competență legală să investigheze abuzurile.",
+    footerDisclaimer: "Observator Civic Independent — inițiativă civică fondată de Constantin Daniel pentru documentarea anonimă a abuzurilor și exercitarea dreptului constituțional la petiționare (Art. 51 Constituția României). Nu oferă consultanță juridică formală."
+  },
+  en: {
+    brandName: "CIVIC OBSERVATORY",
+    brandSub: "POLICE ACCOUNTABILITY • ROMANIA",
+    navStory: "Founder's Story",
+    navReport: "Report Anonymously",
+    navArchive: "Testimony Archive",
+    navPetition: "National & EU Petition",
+    navResources: "Legal Channels",
+    quickExit: "Quick Exit",
+    heroPill: "Civic initiative launched by Constantin Daniel • 100% Anonymous for citizens",
+    heroTitle: "You are not alone.<br />Share <em>anonymously</em> what happened.",
+    heroDesc: "I created this platform after personally experiencing abuse of power and psychological intimidation at Otopeni Airport on 22 July 2026. If you suffered intimidation, unlawful detention, or psychological pressure by Romanian police, your anonymous testimony strengthens our <strong>national and international petition</strong>.",
+    heroCtaPrimary: "Submit an Anonymous Testimony",
+    heroCtaSecondary: "Read what happened to me",
+    storyEyebrow: "Why I Created This Platform • Founder's Testimony",
+    storyTitle: "My Case — 22 July 2026, Bucharest Otopeni Airport",
+    storyIntro: "I did not launch this website in theory, but out of direct personal experience with abuse of authority and psychological intimidation. I refuse to stay silent and invite every citizen who suffered similar treatment to speak out safely and anonymously.",
+    storyQuote: "“On 22 July 2026, at Otopeni International Airport, I was driving a leased company car from my employer in Germany. Because I did not have the paper Green Card with me, police unlawfully confiscated the vehicle’s license plates and documents and held me at the checkpoint from 11:00 until 18:30 (with only a one-hour break). After taking my driver’s license and car papers, they attempted to handcuff me and take me to the station. When I asked on what legal grounds, they called in 2 gendarmes and all 4 officers surrounded me for an hour. When they saw I would not break under pressure, they demanded my phone number; I refused, and they shouted that ‘police will come to your home and take you to the station by force,’ before leaving.”",
+    storyAuthor: "Constantin Daniel",
+    storyAuthorRole: "Founder & Petition Initiator • 22.07.2026, Otopeni Airport",
+    tl1Time: "11:00 — Otopeni",
+    tl1Title: "Plates & documents seized",
+    tl1Text: "German-leased company vehicle; citing lack of a paper Green Card, police confiscated plates, registration papers, and driver’s license.",
+    tl2Time: "11:00 – 18:30",
+    tl2Title: "Held for 7.5 hours",
+    tl2Text: "Kept at the control point for almost the entire day (with only a single one-hour break) under sustained pressure.",
+    tl3Time: "Surrounded — 1 hr",
+    tl3Title: "Handcuff attempt & 4 officers",
+    tl3Text: "When asked for legal grounds, 2 gendarmes were called in; 4 uniformed officers encircled me for an entire hour.",
+    tl4Time: "Direct threats",
+    tl4Title: "Phone demand & intimidation",
+    tl4Text: "After refusing to hand over my personal phone number, officers shouted threats to raid my home and take me by force.",
+    storyCtaNote: "Have you also experienced police abuse, intimidation, or humiliation in Romania? Share your testimony anonymously below — together we cannot be ignored.",
+    trust1Title: "100% Anonymous",
+    trust1Desc: "No real name, national ID, phone number, or home address required.",
+    trust2Title: "Factual & Safe",
+    trust2Desc: "Clear guidance so testimonies carry weight while protecting your safety.",
+    trust3Title: "National + EU Dossier",
+    trust3Desc: "Auto-generated bilingual dossier (RO/EN) ready for the EU Parliament PETI & NGOs.",
+    reportEyebrow: "Step 1 • Anonymous Testimony",
+    reportTitle: "Tell what happened",
+    reportDesc: "Your testimony receives an anonymous case code. Aggregated evidence supports the statistical report and national/international petition.",
+    safetyTitle: "Important safety & legal validity note",
+    safetyBody: "Do not include national ID numbers, exact home addresses, or private personal data of third parties. Focus on clear facts: date, county, conduct observed, and psychological or legal impact.",
+    lblCategory: "Type of abuse *",
+    lblCounty: "County / Region *",
+    lblPeriod: "Month & Year of incident *",
+    lblUnit: "Unit involved (general)",
+    lblComplaint: "Did you file an official complaint?",
+    lblAlias: "Optional alias (default: Anonymous Citizen)",
+    lblSummary: "Factual description of what happened *",
+    lblImpact: "Impact on you (psychological, emotional, legal, or work) *",
+    lblConsent: "I consent to this anonymized testimony being included in the civic archive and in the national & international petition dossier.",
+    btnSubmitReport: "Submit Anonymous Testimony",
+    archiveEyebrow: "Step 2 • Live Archive & Statistics",
+    archiveTitle: "Collected testimonies & abuse breakdown",
+    archiveDesc: "Structured, transparent evidence makes a petition impossible to ignore. Filter testimonies or export the full archive for formal submission.",
+    statTotalReports: "Entries in archive",
+    statUserReports: "Citizen reports submitted",
+    statCounties: "Counties represented",
+    statSignatures: "Petition signatures",
+    petitionEyebrow: "Step 3 • National & International Collective Action",
+    petitionTitle: "Petition against abuse of power and psychological intimidation",
+    petitionDesc: "Sign the petition (initials-only display available) and download the complete formal petition & statistical dossier in Romanian or English.",
+    resourcesEyebrow: "Step 4 • Official Legal & International Channels",
+    resourcesTitle: "Where to file formal complaints & petitions",
+    resourcesDesc: "Alongside anonymous civic documentation, these national and European bodies hold legal jurisdiction to investigate abuses.",
+    footerDisclaimer: "Independent Civic Observatory — citizen initiative founded by Constantin Daniel exercising the right to petition (Art. 51 Constitution of Romania & EU Charter). Does not constitute formal legal advice."
+  }
+};
+
+
+const STORAGE = {
+  testimonies: "obs_civic_testimonies_v1",
+  solidarity: "obs_civic_solidarity_v1",
+  signatures: "obs_civic_signatures_v1"
+};
+
+let currentLang = "ro";
+let currentDossierLang = "ro";
+let lastSubmittedReport = null;
+
+// =========================================================
+// UTILITIES
+// =========================================================
+function loadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveJSON(key, val) {
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function showToast(msg) {
+  const box = document.getElementById("toast-container");
+  if (!box) return;
+  while (box.children.length >= 2) box.firstElementChild?.remove();
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = "0";
+    el.style.transition = "opacity 0.25s ease";
+    setTimeout(() => el.remove(), 260);
+  }, 3200);
+}
+
+function downloadFile(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function toInitials(fullName) {
+  const parts = fullName.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "C.A.";
+  return parts.map((p) => `${p[0].toUpperCase()}.`).join("");
+}
+
+function getCategoryLabel(catId, lang = currentLang) {
+  const found = ABUSE_CATEGORIES.find((c) => c.id === catId);
+  return found ? found[lang] : catId;
+}
+
+function getUnitLabel(unitId, lang = currentLang) {
+  const found = UNIT_TYPES.find((u) => u.id === unitId);
+  return found ? found[lang] : unitId;
+}
+
+function getComplaintLabel(statusId, lang = currentLang) {
+  const found = COMPLAINT_STATUSES.find((s) => s.id === statusId);
+  return found ? found[lang] : statusId;
+}
+
+async function submitToNetlifyIfHosted(formElement) {
+  const host = window.location.hostname;
+  if (host === "localhost" || host === "127.0.0.1" || host === "") {
+    return false;
+  }
+  try {
+    const formData = new FormData(formElement);
+    const res = await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(formData).toString()
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+// =========================================================
+// STATE ACCESSORS
+// =========================================================
+function getUserTestimonies() {
+  return loadJSON(STORAGE.testimonies, []);
+}
+
+function getAllTestimonies() {
+  return [...getUserTestimonies(), ...SAMPLE_TESTIMONIES];
+}
+
+function getSignatures() {
+  return loadJSON(STORAGE.signatures, [
+    { displayName: "Constantin Daniel (Inițiator)", location: "Otopeni / România", date: "2026-11-30" }
+  ]);
+}
+
+// =========================================================
+// LANGUAGE & QUICK EXIT
+// =========================================================
+function applyLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  const dict = UI_STRINGS[lang];
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (dict[key]) el.textContent = dict[key];
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const key = el.dataset.i18nHtml;
+    if (dict[key]) el.innerHTML = dict[key];
+  });
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+
+  populateSelects();
+  renderStatsAndArchive();
+  renderResources();
+}
+
+function initHeaderControls() {
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyLanguage(btn.dataset.lang);
+      showToast(btn.dataset.lang === "en" ? "Switched to English" : "Interfață în limba română");
+    });
+  });
+
+  document.getElementById("quick-exit-btn")?.addEventListener("click", () => {
+    window.location.replace("https://www.google.com");
+  });
+}
+
+// =========================================================
+// POPULATE FORM & FILTER SELECTS
+// =========================================================
+function populateSelects() {
+  const catSel = document.getElementById("rep-category");
+  const filterCatSel = document.getElementById("archive-filter-cat");
+  const unitSel = document.getElementById("rep-unit");
+  const compSel = document.getElementById("rep-complaint");
+  const countySel = document.getElementById("rep-county");
+  const sigLocSel = document.getElementById("sig-location");
+
+  const prevCat = catSel?.value;
+  const prevFilterCat = filterCatSel?.value || "all";
+
+  if (catSel) {
+    catSel.innerHTML = ABUSE_CATEGORIES.map(
+      (c) => `<option value="${esc(c.id)}">${esc(c[currentLang])}</option>`
+    ).join("");
+    if (prevCat) catSel.value = prevCat;
+  }
+
+  if (filterCatSel) {
+    const allLabel = currentLang === "en" ? "All abuse categories" : "Toate tipurile de abuz";
+    filterCatSel.innerHTML =
+      `<option value="all">${allLabel}</option>` +
+      ABUSE_CATEGORIES.map((c) => `<option value="${esc(c.id)}">${esc(c[currentLang])}</option>`).join("");
+    filterCatSel.value = prevFilterCat;
+  }
+
+  if (unitSel) {
+    const prev = unitSel.value;
+    unitSel.innerHTML = UNIT_TYPES.map(
+      (u) => `<option value="${esc(u.id)}">${esc(u[currentLang])}</option>`
+    ).join("");
+    if (prev) unitSel.value = prev;
+  }
+
+  if (compSel) {
+    const prev = compSel.value;
+    compSel.innerHTML = COMPLAINT_STATUSES.map(
+      (s) => `<option value="${esc(s.id)}">${esc(s[currentLang])}</option>`
+    ).join("");
+    if (prev) compSel.value = prev;
+  }
+
+  const countyOptions = ROMANIAN_COUNTIES.map(
+    (c) => `<option value="${esc(c)}">${esc(c)}</option>`
+  ).join("");
+  if (countySel && !countySel.options.length) countySel.innerHTML = countyOptions;
+  if (sigLocSel && !sigLocSel.options.length) sigLocSel.innerHTML = countyOptions;
+}
+
+// =========================================================
+// STEP 1: ANONYMOUS TESTIMONY SUBMISSION
+// =========================================================
+function initTestimonyForm() {
+  const form = document.getElementById("testimony-form");
+  const summaryEl = document.getElementById("rep-summary");
+  const charCountEl = document.getElementById("char-count");
+  const receiptBox = document.getElementById("report-receipt");
+  const receiptCodeEl = document.getElementById("receipt-code");
+
+  summaryEl?.addEventListener("input", () => {
+    charCountEl.textContent = `${summaryEl.value.length} / 2000`;
+  });
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const summary = summaryEl.value.trim();
+    const impact = document.getElementById("rep-impact").value.trim();
+    if (summary.length < 30) {
+      showToast("Te rugăm să oferi o descriere faptică de cel puțin 30 de caractere.");
+      summaryEl.focus();
+      return;
+    }
+
+    const code = `#CIV-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const entry = {
+      id: code,
+      isSample: false,
+      category: document.getElementById("rep-category").value,
+      county: document.getElementById("rep-county").value,
+      period: document.getElementById("rep-period").value || "2026-11",
+      unit: document.getElementById("rep-unit").value,
+      complaint: document.getElementById("rep-complaint").value,
+      alias: document.getElementById("rep-alias").value.trim() || "Cetățean Anonim",
+      summary,
+      impact,
+      solidarity: 1,
+      createdAt: new Date().toISOString().slice(0, 10)
+    };
+
+    await submitToNetlifyIfHosted(form);
+
+    const existing = getUserTestimonies();
+    saveJSON(STORAGE.testimonies, [entry, ...existing]);
+    lastSubmittedReport = entry;
+
+    receiptCodeEl.textContent = code;
+    form.hidden = true;
+    receiptBox.hidden = false;
+
+    renderStatsAndArchive();
+    renderPetitionDossier();
+    showToast(`Mărturia ${code} a fost înregistrată anonim.`);
+  });
+
+  document.getElementById("copy-receipt-code")?.addEventListener("click", async () => {
+    if (!lastSubmittedReport) return;
+    try {
+      await navigator.clipboard.writeText(lastSubmittedReport.id);
+      showToast("Codul anonim a fost copiat!");
+    } catch {
+      showToast(`Cod caz: ${lastSubmittedReport.id}`);
+    }
+  });
+
+  document.getElementById("download-receipt-btn")?.addEventListener("click", () => {
+    if (!lastSubmittedReport) return;
+    const r = lastSubmittedReport;
+    const text = [
+      "OBSERVATOR CIVIC — DOVADĂ MĂRTURIE ANONIMĂ",
+      "==========================================",
+      `Cod anonim caz: ${r.id}`,
+      `Data înregistrării: ${r.createdAt}`,
+      `Județ / Regiune: ${r.county}`,
+      `Perioada incidentului: ${r.period}`,
+      `Tip abuz: ${getCategoryLabel(r.category, "ro")}`,
+      `Structură implicată: ${getUnitLabel(r.unit, "ro")}`,
+      `Status plângere oficială: ${getComplaintLabel(r.complaint, "ro")}`,
+      `Pseudonim: ${r.alias}`,
+      "",
+      "DESCRIERE FAPTICĂ:",
+      r.summary,
+      "",
+      "IMPACT ASUPRA CETĂȚEANULUI:",
+      r.impact,
+      "",
+      "Notă: Păstrează această copie datată împreună cu eventuale acte medicale, conversații sau numere de înregistrare."
+    ].join("\n");
+    downloadFile(`marturie-${r.id.replace("#", "")}.txt`, text, "text/plain;charset=utf-8");
+  });
+
+  document.getElementById("submit-another-btn")?.addEventListener("click", () => {
+    form.reset();
+    charCountEl.textContent = "0 / 2000";
+    receiptBox.hidden = true;
+    form.hidden = false;
+  });
+}
+
+// =========================================================
+// STEP 2: LIVE STATS, ARCHIVE & EXPORTS
+// =========================================================
+function renderStatsAndArchive() {
+  const all = getAllTestimonies();
+  const userOnly = getUserTestimonies();
+  const signatures = getSignatures();
+  const solidaritySet = new Set(loadJSON(STORAGE.solidarity, []));
+
+  // KPIs
+  const uniqueCounties = new Set(all.map((t) => t.county));
+  document.getElementById("kpi-total").textContent = all.length;
+  document.getElementById("kpi-real").textContent = userOnly.length;
+  document.getElementById("kpi-counties").textContent = uniqueCounties.size;
+  document.getElementById("kpi-signatures").textContent = signatures.length;
+
+  // Bar Chart breakdown
+  const counts = {};
+  ABUSE_CATEGORIES.forEach((c) => { counts[c.id] = 0; });
+  all.forEach((t) => { counts[t.category] = (counts[t.category] || 0) + 1; });
+  const maxCount = Math.max(...Object.values(counts), 1);
+
+  const barsEl = document.getElementById("category-bars");
+  barsEl.innerHTML = ABUSE_CATEGORIES.map((c) => {
+    const val = counts[c.id] || 0;
+    const pct = val === 0 ? 0 : Math.max(8, Math.round((val / maxCount) * 100));
+    return `
+      <div class="bar-row">
+        <span class="bar-label">${esc(c[currentLang])}</span>
+        <div class="bar-track"><div class="bar-fill" style="width: ${pct}%"></div></div>
+        <span class="bar-count">${val}</span>
+      </div>
+    `;
+  }).join("");
+
+  // Filtered archive
+  const q = (document.getElementById("archive-search")?.value || "").trim().toLowerCase();
+  const catFilter = document.getElementById("archive-filter-cat")?.value || "all";
+  const srcFilter = document.getElementById("archive-filter-source")?.value || "all";
+
+  const filtered = all.filter((item) => {
+    if (srcFilter === "real" && item.isSample) return false;
+    if (catFilter !== "all" && item.category !== catFilter) return false;
+    if (q) {
+      const hay = `${item.id} ${item.county} ${item.summary} ${item.impact} ${getCategoryLabel(item.category, "ro")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const grid = document.getElementById("testimonies-grid");
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="card" style="grid-column: 1 / -1; text-align:center; color: var(--text-muted);">
+      ${currentLang === "en" ? "No testimonies match this filter yet. Be the first to submit a factual anonymous report above." : "Nu există încă mărturii care corespund acestui filtru. Poți depune prima mărturie anonimă în formularul de mai sus."}
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered
+    .map((item) => {
+      const hasSolidarity = solidaritySet.has(item.id);
+      const totalSol = item.solidarity + (hasSolidarity ? 1 : 0);
+      const badgeHTML = item.isSample
+        ? `<span class="badge badge-sample">${currentLang === "en" ? "Format example" : "Exemplu de format"}</span>`
+        : `<span class="badge badge-real">${currentLang === "en" ? "Citizen report" : "Mărturie cetățean"}</span>`;
+      return `
+      <article class="testimony-card ${item.isSample ? "" : "real-entry"}">
+        <div>
+          <div class="testimony-meta-top">
+            <span class="case-id">${esc(item.id)}</span>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              ${badgeHTML}
+              <span class="badge badge-cat">${esc(getCategoryLabel(item.category))}</span>
+            </div>
+          </div>
+          <div class="testimony-submeta">
+            📍 ${esc(item.county)} • 📅 ${esc(item.period)} • ${esc(getUnitLabel(item.unit))}
+          </div>
+          <p class="testimony-body">${esc(item.summary)}</p>
+          <div class="testimony-impact">
+            <strong>${currentLang === "en" ? "Reported impact:" : "Impact raportat:"}</strong> ${esc(item.impact)}
+          </div>
+        </div>
+        <div class="testimony-footer">
+          <span>${esc(item.alias)} • ${esc(getComplaintLabel(item.complaint))}</span>
+          <button type="button" class="solidarity-btn ${hasSolidarity ? "active" : ""}" data-sol-id="${esc(item.id)}">
+            ${hasSolidarity ? "✓" : "✊"} ${currentLang === "en" ? "Solidarity" : "Solidaritate"} (${totalSol})
+          </button>
+        </div>
+      </article>
+    `;
+    })
+    .join("");
+
+  grid.querySelectorAll(".solidarity-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.solId;
+      const set = new Set(loadJSON(STORAGE.solidarity, []));
+      if (set.has(id)) set.delete(id);
+      else set.add(id);
+      saveJSON(STORAGE.solidarity, [...set]);
+      renderStatsAndArchive();
+    });
+  });
+}
+
+function initArchiveControls() {
+  ["archive-search", "archive-filter-cat", "archive-filter-source"].forEach((id) => {
+    const el = document.getElementById(id);
+    el?.addEventListener("input", renderStatsAndArchive);
+    el?.addEventListener("change", renderStatsAndArchive);
+  });
+
+  document.getElementById("export-json-btn")?.addEventListener("click", () => {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      source: "Observator Civic Independent",
+      citizenTestimoniesCount: getUserTestimonies().length,
+      petitionSignaturesCount: getSignatures().length,
+      citizenTestimonies: getUserTestimonies(),
+      allArchiveEntries: getAllTestimonies()
+    };
+    downloadFile("observator-civic-arhiva.json", JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+    showToast("Arhiva JSON a fost descărcată.");
+  });
+
+  document.getElementById("export-csv-btn")?.addEventListener("click", () => {
+    const rows = [
+      ["Cod", "Sursa", "Tip Abuz", "Judet", "Perioada", "Structura", "Status Plangere", "Pseudonim", "Descriere", "Impact", "Data"]
+    ];
+    getAllTestimonies().forEach((t) => {
+      rows.push([
+        t.id,
+        t.isSample ? "Exemplu" : "Cetatean",
+        getCategoryLabel(t.category, "ro"),
+        t.county,
+        t.period,
+        getUnitLabel(t.unit, "ro"),
+        getComplaintLabel(t.complaint, "ro"),
+        t.alias,
+        t.summary,
+        t.impact,
+        t.createdAt
+      ]);
+    });
+    const csv = "\uFEFF" + rows.map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
+    downloadFile("observator-civic-marturii.csv", csv, "text/csv;charset=utf-8");
+    showToast("Tabelul CSV (pentru Excel) a fost descărcat.");
+  });
+}
+
+// =========================================================
+// STEP 3: PETITION SIGNER & DYNAMIC RO/EN DOSSIER GENERATOR
+// =========================================================
+function buildPetitionPlainText(lang) {
+  const userReports = getUserTestimonies();
+  const all = getAllTestimonies();
+  const sigs = getSignatures();
+  const today = new Date().toISOString().slice(0, 10);
+  const counties = [...new Set(all.map((t) => t.county))].join(", ");
+
+  const catBreakdown = ABUSE_CATEGORIES.map((c) => {
+    const n = all.filter((t) => t.category === c.id).length;
+    return `- ${c[lang]}: ${n}`;
+  }).join("\n");
+
+  const appendix =
+    userReports.length > 0
+      ? userReports
+          .map(
+            (r, idx) =>
+              `${idx + 1}. [${r.id}] ${r.county} (${r.period}) — ${getCategoryLabel(r.category, lang)}\n` +
+              `   ${r.summary}\n` +
+              `   Impact: ${r.impact}`
+          )
+          .join("\n\n")
+      : lang === "ro"
+        ? "(Anexa va include automat toate mărturiile depuse de cetățeni pe platformă la momentul generării.)"
+        : "(The appendix automatically lists all citizen testimonies submitted on the platform at export time.)";
+
+  if (lang === "en") {
+    return `NATIONAL & EUROPEAN CITIZEN PETITION
+Subject: Urgent request for independent oversight, mandatory body-worn camera safeguards, and accountability for abuse of power and psychological intimidation by Romanian law enforcement
+
+Initiator: Constantin Daniel
+Date: ${today}
+Addressed to:
+- European Parliament Committee on Petitions (PETI)
+- Council of Europe — European Committee for the Prevention of Torture (CPT)
+- European Union Agency for Fundamental Rights (FRA)
+- Romanian Ombudsman (Avocatul Poporului) & Parliament of Romania
+
+1. INITIATOR'S DOCUMENTED CASE (22 JULY 2026 — BUCHAREST OTOPENI AIRPORT)
+On 22 July 2026, at Henri Coandă International Airport (Otopeni), initiator Constantin Daniel was stopped while driving a leased company vehicle from his employer in Germany. Citing the absence of a physical paper Green Card (despite EU Motor Insurance Directive 2009/103/EC covering EU-registered vehicles across member states), Romanian police seized the license plates, vehicle documents, and driver's license, holding him at the checkpoint from 11:00 to 18:30 (7.5 hours, with a single 1-hour break). Officers then attempted to handcuff him and take him to the station; when asked for legal grounds, 2 gendarmes were called in and all 4 uniformed officers surrounded him for an hour. Upon his refusal to provide his personal phone number, officers shouted threats that police would come to his home and take him by force.
+
+2. PURPOSE & LEGAL BASIS
+We, the undersigned citizens, formally draw attention to recurring reports of abuse of authority, psychological intimidation, verbal harassment, refusal to register complaints, and disproportionate conduct involving law enforcement personnel in Romania. Such practices undermine the rule of law and violate Articles 3, 6, 8, and 13 of the European Convention on Human Rights (ECHR) as well as Articles 1, 4, and 47 of the EU Charter of Fundamental Rights.
+
+3. CITIZEN DOCUMENTATION SNAPSHOT
+- Petition signatories recorded: ${sigs.length}
+- Citizen testimonies submitted on this instance: ${userReports.length} (+ Initiator's case #CIV-2026-0001; Total archive entries: ${all.length})
+- Counties represented: ${counties}
+
+Breakdown by reported abuse type:
+${catBreakdown}
+
+4. CONCRETE DEMANDS
+1) Independent inquiry into the 22.07.2026 Otopeni Airport incident and into systemic complaints of police abuse and psychological intimidation across Romania.
+2) Establishment of a genuinely independent external oversight body (outside the Ministry of Internal Affairs chain of command) empowered to investigate complaints of police misconduct.
+3) Mandatory activation of body-worn cameras during citizen interactions, with tamper-proof external audit logs and citizen right of access in complaint proceedings.
+4) Strict enforcement of EU Motor Insurance Directive rules regarding EU-registered vehicles and accountability for abusive conduct (Art. 296 Criminal Code) and abuse of office (Art. 297).
+5) Strict anti-retaliation safeguards for citizens who file complaints against law enforcement officers.
+
+5. ANONYMIZED CITIZEN TESTIMONIES APPENDIX
+${appendix}
+`;
+  }
+
+  return `PETIȚIE CIVICĂ NAȚIONALĂ ȘI INTERNAȚIONALĂ
+Obiect: Solicitare urgentă de anchetă independentă, măsuri legislative și control extern împotriva abuzurilor de putere, intimidării și presiunii psihologice exercitate de lucrători ai Poliției Române
+
+Inițiator: Constantin Daniel
+Data redactării: ${today}
+Către:
+- Avocatul Poporului (România)
+- Comisiile pentru Drepturile Omului, Culte și Problemele Minorităților Naționale (Camera Deputaților & Senat)
+- Ministerul Afacerilor Interne & Parchetul de pe lângă Înalta Curte de Casație și Justiție
+- Comisia pentru Petiții a Parlamentului European (PETI) & organizații internaționale pentru drepturile omului
+
+1. CAZUL CONCRET AL INIȚIATORULUI (22.07.2026 — AEROPORTUL OTOPENI)
+Pe data de 22.07.2026, la Aeroportul Internațional Henri Coandă (Otopeni), inițiatorul petiției, Constantin Daniel, conducând un autoturism în leasing al firmei din Germania la care lucra, a fost oprit de poliție. Invocând lipsa fizică a Cărții Verzi (deși autoturismul era înmatriculat în Germania, stat membru UE), polițiștii i-au ridicat plăcuțele de înmatriculare, documentele mașinii și permisul, ținându-l la control de la ora 11:00 până la ora 18:30 (cu o singură pauză de o oră). Ulterior, au încercat să îl încătușeze și să îl ducă la secție; la întrebarea privind temeiul legal, au mai fost aduși 2 jandarmi, toți cei 4 agenți încercuindu-l timp de o oră. După ce a refuzat să își predea numărul personal de telefon, i s-a strigat că poliția va veni la domiciliu și îl va duce forțat la secție.
+
+2. TEMEIUL LEGAL ȘI SCOPUL PETIȚIEI
+Subsemnații cetățeni, în exercitarea dreptului constituțional la petiționare garantat de Art. 51 din Constituția României și în temeiul Art. 22 (dreptul la integritate fizică și psihică), Art. 23 (libertatea individuală), Art. 52 (dreptul persoanei vătămate de o autoritate publică), precum și al Art. 296 (Purtarea abuzivă) și Art. 297 (Abuzul în serviciu) din Codul Penal, solicităm încetarea practicilor de intimidare și presiune psihologică asupra cetățenilor.
+
+3. DATE CENTRALIZATE DIN OBSERVATORUL CIVIC
+- Semnături înregistrate pe această petiție: ${sigs.length}
+- Mărturii reale depuse de cetățeni în această sesiune: ${userReports.length} (+ Cazul inițiatorului #CIV-2026-0001; Total intrări arhivă: ${all.length})
+- Județe reprezentate: ${counties}
+
+Distribuția pe categorii de abuz raportate:
+${catBreakdown}
+
+4. SOLICITĂRI CONCRETE
+1) Verificarea independentă a incidentului din 22.07.2026 de la Aeroportul Otopeni și a cazurilor similare de reținere prelungită și intimidare colectivă raportate de cetățeni.
+2) Crearea unui mecanism independent de control extern (în afara structurii ierarhice a MAI) pentru investigarea plângerilor privind abuzurile și teroarea psihologică.
+3) Obligativitatea utilizării camerelor corporale (body-cam) la toate interacțiunile cu cetățenii, cu stocare securizată auditabilă independent și drept de acces în caz de contestație.
+4) Sancționarea fermă și transparentă a amenințărilor, a refuzului de motivare legală și a hărțuirii psihologice (Art. 296–297 Cod Penal).
+5) Garanții reale împotriva represaliilor asupra cetățenilor care semnalează abuzuri ale organelor de ordine.
+
+5. ANEXĂ — MĂRTURII ANONIMIZATE ALE CETĂȚENILOR
+${appendix}
+`;
+}
+
+function renderPetitionDossier() {
+  const sigs = getSignatures();
+  document.getElementById("sig-count-display").textContent = sigs.length;
+  const pct = Math.min(100, Math.max(2, Math.round((sigs.length / 1000) * 100)));
+  document.getElementById("sig-progress-bar").style.width = `${pct}%`;
+
+  const pillsEl = document.getElementById("signers-pills");
+  pillsEl.innerHTML = sigs
+    .slice(0, 12)
+    .map((s) => `<span class="signer-pill">${esc(s.displayName)} • ${esc(s.location)}</span>`)
+    .join("");
+
+  const preview = document.getElementById("petition-preview");
+  const plain = buildPetitionPlainText(currentDossierLang);
+  const lines = plain.split("\n");
+  const title = lines[0];
+  const rest = lines.slice(1).join("\n");
+  preview.innerHTML = `
+    <h4>${esc(title)}</h4>
+    <div style="white-space: pre-wrap; font-family: var(--font-sans);">${esc(rest)}</div>
+  `;
+}
+
+function initPetitionSection() {
+  const signForm = document.getElementById("petition-sign-form");
+
+  signForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const rawName = document.getElementById("sig-name").value.trim();
+    const location = document.getElementById("sig-location").value;
+    const hideFull = document.getElementById("sig-anon-display").checked;
+    if (rawName.length < 2) {
+      showToast("Te rugăm să introduci numele sau inițialele tale.");
+      return;
+    }
+
+    await submitToNetlifyIfHosted(signForm);
+
+    const displayName = hideFull ? toInitials(rawName) : rawName;
+    const sigs = getSignatures();
+    saveJSON(STORAGE.signatures, [
+      { displayName, location, date: new Date().toISOString().slice(0, 10) },
+      ...sigs
+    ]);
+
+    signForm.reset();
+    document.getElementById("sig-anon-display").checked = true;
+    renderStatsAndArchive();
+    renderPetitionDossier();
+    showToast("Semnătura ta a fost înregistrată! Mulțumim pentru implicare.");
+  });
+
+  document.querySelectorAll(".dossier-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      currentDossierLang = tab.dataset.docLang;
+      document.querySelectorAll(".dossier-tab").forEach((t) => t.classList.toggle("active", t === tab));
+      renderPetitionDossier();
+    });
+  });
+
+  document.getElementById("copy-petition-btn")?.addEventListener("click", async () => {
+    const text = buildPetitionPlainText(currentDossierLang);
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("Textul complet al petiției a fost copiat!");
+    } catch {
+      showToast("Selectează textul din previzualizare pentru copiere.");
+    }
+  });
+
+  document.getElementById("download-dossier-btn")?.addEventListener("click", () => {
+    const text = buildPetitionPlainText(currentDossierLang);
+    const fname =
+      currentDossierLang === "en"
+        ? "international-petition-romania-police-accountability.txt"
+        : "petitie-nationala-abuzuri-politie-romania.txt";
+    downloadFile(fname, text, "text/plain;charset=utf-8");
+    showToast("Dosarul petiției (.txt) a fost descărcat!");
+  });
+
+  document.getElementById("print-dossier-btn")?.addEventListener("click", () => {
+    window.print();
+  });
+}
+
+// =========================================================
+// STEP 4: OFFICIAL LEGAL & INTERNATIONAL RESOURCES
+// =========================================================
+function renderResources() {
+  const grid = document.getElementById("resources-grid");
+  if (!grid) return;
+  grid.innerHTML = LEGAL_RESOURCES.map(
+    (r) => `
+    <article class="resource-card">
+      <div>
+        <span class="badge badge-cat">${esc(currentLang === "en" ? r.scopeEn : r.scope)}</span>
+        <h3>${esc(currentLang === "en" ? r.titleEn : r.title)}</h3>
+        <p>${esc(currentLang === "en" ? r.descEn : r.desc)}</p>
+      </div>
+      <a class="resource-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.urlLabel)} ↗</a>
+    </article>
+  `
+  ).join("");
+}
+
+// =========================================================
+// BOOTSTRAP
+// =========================================================
+document.addEventListener("DOMContentLoaded", () => {
+  initHeaderControls();
+  populateSelects();
+  initTestimonyForm();
+  initArchiveControls();
+  initPetitionSection();
+  renderStatsAndArchive();
+  renderPetitionDossier();
+  renderResources();
+});
+
+})();
+  </script>
+</body>
+</html>
