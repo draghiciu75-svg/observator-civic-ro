@@ -1184,6 +1184,31 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
     }
+    .videos-grid.single-video {
+      grid-template-columns: minmax(0, 880px);
+      justify-content: center;
+    }
+    .videos-grid.single-video .video-card {
+      flex-direction: row;
+      align-items: stretch;
+    }
+    .videos-grid.single-video .video-stage.is-vertical {
+      flex: 0 0 320px;
+      aspect-ratio: 9 / 15;
+      max-height: 520px;
+    }
+    .videos-grid.single-video .video-body {
+      padding: 28px 30px;
+      justify-content: center;
+      gap: 16px;
+    }
+    .videos-grid.single-video .video-body h3 { font-size: clamp(1.4rem, 2.3vw, 1.8rem); }
+    .videos-grid.single-video .video-body p { font-size: 0.96rem; line-height: 1.68; }
+    @media (max-width: 760px) {
+      .videos-grid.single-video .video-card { flex-direction: column; }
+      .videos-grid.single-video .video-stage.is-vertical { flex: none; max-height: 440px; }
+      .videos-grid.single-video .video-body { padding: 20px; }
+    }
     .video-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -3520,7 +3545,7 @@
             <button type="button" class="video-filter-btn" data-vid-filter="drepturi" data-i18n="vfRights">Drepturile Tale</button>
             <button type="button" class="video-filter-btn" data-vid-filter="dovezi" data-i18n="vfEvidence">Dovezi / Comunitate</button>
           </div>
-          <span id="videos-count-label" class="mono-muted">4 videouri</span>
+          <span id="videos-count-label" class="mono-muted">1 video</span>
         </div>
 
         <div id="videos-grid" class="videos-grid"></div>
@@ -4131,48 +4156,6 @@
         tags: "#DreptulDeAIntreba #Otopeni #SapteOreDeTeroare #ObservatorCivic",
         isDefault: true,
         createdAt: "2026-12-13"
-      },
-      {
-        id: "vid-otopeni",
-        source: "local-path",
-        url: "videos/01_cazul_otopeni_observator_civic.mp4",
-        title: "Cazul Otopeni — 7h 30min reținut la control",
-        titleEn: "Otopeni Airport Case — Held 7.5 hours at checkpoint",
-        category: "cazuri",
-        format: "vertical",
-        desc: "7 ore și jumătate reținut la Aeroportul Otopeni pe 22.07.2026, încercuit de 4 agenți când am întrebat pe ce temei legal. Abuzul de putere rezistă doar atât timp cât tăcem.",
-        descEn: "Held for 7.5 hours at Otopeni Airport on 22 July 2026 and surrounded by 4 officers after asking for legal grounds. Abuse of power survives only through silence.",
-        tags: "#ObservatorCivic #Otopeni #AbuzDePutere #NuEstiSingur",
-        isDefault: true,
-        createdAt: "2026-12-06"
-      },
-      {
-        id: "vid-5-drepturi",
-        source: "local-path",
-        url: "videos/02_5_drepturi_control_politie.mp4",
-        title: "5 Reguli Legale dacă ești oprit de poliție",
-        titleEn: "5 Legal Rules When Stopped by Police in Romania",
-        category: "drepturi",
-        format: "vertical",
-        desc: "Salvează acest video și trimite-l mai departe! 5 reguli legale esențiale dacă ești oprit sau intimidat de poliție în România (Legea 218/2002 & Constituția României).",
-        descEn: "Save and share this video! 5 essential legal rights if you are stopped or intimidated by police in Romania (Law 218/2002 & Romanian Constitution).",
-        tags: "#DrepturileTale #Legea218 #ControlRutier #EducatieJuridica",
-        isDefault: true,
-        createdAt: "2026-12-06"
-      },
-      {
-        id: "vid-30-zile",
-        source: "local-path",
-        url: "videos/03_regula_30_zile_bodycam_parchet.mp4",
-        title: "Atenție: Regula de 30 de zile Body-Cam & Parchet",
-        titleEn: "Warning: The 30-Day Body-Cam & Prosecutor Rule",
-        category: "drepturi",
-        format: "vertical",
-        desc: "Imaginile de pe camerele body-cam și CCTV se șterg automat după 30 de zile! Plângerea pentru purtare abuzivă (Art. 296 CP) se depune direct la Parchet, nu la aceeași secție.",
-        descEn: "Body-cam and CCTV footage is overwritten after ~30 days! Criminal complaints for abusive conduct (Art. 296) must be filed directly with the Prosecutor.",
-        tags: "#BodyCam #Parchet #Art296 #ObservatorCivic",
-        isDefault: true,
-        createdAt: "2026-12-06"
       }
     ];
 
@@ -5151,6 +5134,8 @@
       byId("videos-count-label").textContent = currentLang === "en"
         ? `${filtered.length} ${filtered.length === 1 ? "video" : "videos"}`
         : `${filtered.length} ${filtered.length === 1 ? "video" : "videouri"}`;
+
+      grid.classList.toggle("single-video", filtered.length === 1);
 
       if (!filtered.length) {
         grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">${currentLang === "en" ? "No videos in this category yet. Click “+ Add Video” above to add one!" : "Nu există încă videouri în această categorie. Apasă „+ Adaugă video” mai sus pentru a adăuga unul!"}</div>`;
