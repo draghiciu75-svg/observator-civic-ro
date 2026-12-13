@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://draghiciu75-svg.github.io/observator-civic-ro/sitemap.xml
