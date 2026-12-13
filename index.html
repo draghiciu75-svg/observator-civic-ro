@@ -4146,7 +4146,8 @@
       {
         id: "vid-sapte-ore-teroare",
         source: "local-path",
-        url: "videos/00_sapte_ore_de_teroare_la_otopeni.mp4",
+        url: "S%CC%A6apte_ore_de_teroare_la_Otopeni.mp4",
+        fallbackUrl: "videos/00_sapte_ore_de_teroare_la_otopeni.mp4",
         title: "Șapte ore de teroare la Otopeni (22 iulie 2026)",
         titleEn: "Seven Hours of Terror at Otopeni Airport (22 July 2026)",
         category: "cazuri",
@@ -5101,8 +5102,11 @@
       titleEl.textContent = currentLang === "en" && videoItem.titleEn ? videoItem.titleEn : videoItem.title;
       capEl.textContent = (currentLang === "en" && videoItem.descEn ? videoItem.descEn : videoItem.desc) || "";
 
-      if (videoItem.source === "indexeddb" || videoItem.source === "local-path") {
+      if (videoItem.source === "indexeddb") {
         stage.innerHTML = `<video controls autoplay playsinline src="${esc(resolvedSrc)}"></video>`;
+      } else if (videoItem.source === "local-path") {
+        const sources = `<source src="${esc(resolvedSrc)}" type="video/mp4">${videoItem.fallbackUrl ? `<source src="${esc(videoItem.fallbackUrl)}" type="video/mp4">` : ""}`;
+        stage.innerHTML = `<video controls autoplay playsinline>${sources}</video>`;
       } else {
         const parsed = parseVideoSource(videoItem.url);
         if (parsed.kind === "native") {
@@ -5176,7 +5180,8 @@
             : `<div class="video-external-fallback"><span>⚠️</span><p>${currentLang === "en" ? "Local file unavailable in this browser session." : "Fișierul local nu mai este disponibil în acest browser."}</p></div>`;
         } else if (item.source === "local-path") {
           platformLabel = "MP4 • 9:16";
-          mediaHtml = `<video controls playsinline preload="metadata" src="${esc(resolved)}"></video>`;
+          const sources = `<source src="${esc(resolved)}" type="video/mp4">${item.fallbackUrl ? `<source src="${esc(item.fallbackUrl)}" type="video/mp4">` : ""}`;
+          mediaHtml = `<video controls playsinline preload="metadata">${sources}</video>`;
         } else {
           const parsed = parseVideoSource(item.url);
           platformLabel = parsed.platform.toUpperCase();
