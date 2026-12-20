@@ -1,29 +1,23 @@
 # Publicare pe GitHub Pages & Indexare Google — „Dreptul de a întreba”
 
-Acest folder conține tot ce ai nevoie pentru a publica site-ul online gratuit pe **GitHub Pages** (și ulterior să conectezi un domeniu propriu precum `www.dreptuldeaintreba.ro`).
+Acest repository conține site-ul static complet pentru publicare pe **GitHub Pages** (`https://draghiciu75-svg.github.io/observator-civic-ro/`).
 
-## Fișiere incluse
-- `index.html` — aplicația completă (design dark-cinema, Cazul Otopeni, Protest Public, Dosar Public cu Fapte / Întrebări Juridice / Status Instituții, Galerie Video, Drepturile Tale + Mod Urgență, Formular Anonim Web3Forms, Generator Juridic + Calculator Body-Cam 30 zile, Arhivă, Petiție RO/UE, Kit Promovare 6 Canale).
-- `og-image.png` — imaginea de previzualizare (1200×630) care apare când distribui linkul pe Facebook, WhatsApp, Reddit, LinkedIn și X.
-- `robots.txt` și `sitemap.xml` — configurate pentru indexarea rapidă în Google.
-- `videos/` — cele 4 clipuri `.mp4` (aprox. 14–31 MB fiecare — sub limita GitHub de 100 MB per fișier).
+## Structura fișierelor
+- `index.html` — structura HTML principală (cu CSP `<meta>` și linkuri către sursele oficiale legislative).
+- `css/styles.css` — stilurile CSS extrase separat.
+- `js/app.js` — logica interactivă extrasă separat (Cazul Otopeni, Dosar Public, Galerie Video, Mod Urgență Drepturi, Formular Anonim Web3Forms, Generator Juridic + Calculator Body-Cam 30 zile, Petiție RO/UE, Kit Promovare).
+- `confidentialitate.html` — Politica de confidențialitate (GDPR) pentru mărturii și petiție.
+- `og-image.jpg` — imaginea Open Graph optimizată (1200×630, ~132 KB).
+- `sapte-ore-de-teroare-la-otopeni.mp4` — clipul principal redenumit curat în ASCII. *(Recomandare: pentru a evita fișiere binare mari în istoricul Git pe viitor, urcă videoclipurile pe YouTube/Vimeo și folosește linkul lor în galerie.)*
+- `robots.txt` și `sitemap.xml` — configurate pentru indexare în Google.
+- `scripts/check.mjs` & `.github/workflows/ci.yml` — verificare automată în CI (sintaxă JS, linkuri locale, nume de fișiere ASCII, `alt` pe imagini, `noopener` pe `target="_blank"`, CSP, politică GDPR).
 
-## Pasul 1: Publicare pe GitHub Pages (3 minute)
-1. Intră pe [github.com](https://github.com) în contul tău și deschide repository-ul `observator-civic-ro` (sau creează un repository public nou, de ex. `dreptul-de-a-intreba`).
-2. Încarcă fișierele `index.html`, `og-image.png`, `robots.txt`, `sitemap.xml` (și opțional folderul `videos/` — sau încarcă videourile pe YouTube/TikTok și adaugă linkurile lor).
-3. Mergi la **Settings → Pages**:
-   - **Source**: `Deploy from a branch`
-   - **Branch**: `main` / folder `/ (root)` → **Save**.
-4. În 1–2 minute site-ul devine live la:
-   `https://draghiciu75-svg.github.io/observator-civic-ro/`
+## Verificare locală
+```bash
+node scripts/check.mjs
+```
 
-## Pasul 2: Conectarea unui domeniu propriu (ex. `www.dreptuldeaintreba.ro`)
-1. Verifică disponibilitatea și cumpără domeniul `.ro` (ex. ROTLD / RoTLD registrars).
-2. La **Settings → Pages → Custom domain**, introdu `www.dreptuldeaintreba.ro` și bifează **Enforce HTTPS**.
-3. La registrarul domeniului, setează înregistrările DNS recomandate de GitHub (`CNAME` pentru `www` → `draghiciu75-svg.github.io`, plus înregistrările `A` pentru domeniul root).
-4. Actualizează URL-ul din `sitemap.xml`, `robots.txt` și meta tag-urile `canonical` / `og:url` din `index.html` cu domeniul tău nou.
-
-## Pasul 3: Indexarea în Google (gratuit)
-1. Intră în [Google Search Console](https://search.google.com/search-console).
-2. Adaugă proprietatea (URL-ul site-ului tău public).
-3. La **Sitemaps**, trimite `sitemap.xml` și cere **Request Indexing** pentru pagina principală.
+## Publicare pe GitHub Pages
+1. În repository-ul GitHub: **Settings → Pages → Source: Deploy from a branch (`main` / `/ (root)`)**.
+2. Completează câmpurile `[TODO_OPERATOR: ...]` din `confidentialitate.html` cu datele operatorului și emailul GDPR.
+3. Restricționează cheia Web3Forms pe domeniul tău în dashboard-ul Web3Forms (și folosește o cheie separată față de alte site-uri).

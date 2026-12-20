@@ -1,0 +1,19 @@
+name: Verify Observator Civic
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run site integrity, CSP, GDPR & JS syntax checks
+        run: node scripts/check.mjs
