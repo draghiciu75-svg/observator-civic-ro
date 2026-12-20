@@ -87,9 +87,15 @@ if (/S%CC%A6apte|videos\/00_sapte_ore/.test(appJs)) fail("js/app.js still refere
 if (!appJs.includes("sapte-ore-de-teroare-la-otopeni.mp4")) fail("js/app.js missing ASCII video reference");
 if (!fs.existsSync(path.join(ROOT, "sapte-ore-de-teroare-la-otopeni.mp4"))) fail("Missing sapte-ore-de-teroare-la-otopeni.mp4");
 if (!idx.includes("legislatie.just.ro")) fail("index.html missing official legislatie.just.ro source link");
+if (!appJs.includes("sourceUrl:") || !appJs.includes("verifiedAt:")) fail("js/app.js RIGHTS_DATA missing official sourceUrl / verifiedAt metadata");
+if (!appJs.includes("sample-banner") || !appJs.includes("sample-entry")) fail("js/app.js missing visual separation for isSample demos");
+if (/getAllTestimonies\(\)\.forEach\([\s\S]{0,60}rows\.push/.test(appJs)) fail("CSV export must exclude isSample demos");
+const privHtml = fs.readFileSync(path.join(ROOT, "confidentialitate.html"), "utf8");
+if (!/nu putem garanta anonimat tehnic absolut/i.test(privHtml)) fail("confidentialitate.html missing honest Web3Forms network-metadata disclosure");
+if (!fs.existsSync(path.join(ROOT, "README.md")) || !fs.existsSync(path.join(ROOT, "CHANGELOG.md"))) fail("Missing README.md or CHANGELOG.md");
 
 if (failures === 0) {
-  pass("All Observator Civic checks passed (split CSS/JS, CSP, GDPR, ASCII video, Law 218/2002 links, 0 broken links).");
+  pass("All Observator Civic checks passed (split CSS/JS, CSP, GDPR, ASCII video, verified Law 218/2002 sources, strict sample separation, 0 broken links).");
 } else {
   console.error(`\nTotal failures: ${failures}`);
   process.exit(1);

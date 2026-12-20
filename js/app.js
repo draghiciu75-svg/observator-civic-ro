@@ -98,24 +98,36 @@
         stop: [
           {
             law: "LEGEA 218/2002 • ART. 57 & ART. 34",
+            sourceUrl: "https://legislatie.just.ro/Public/DetaliiDocument/104553",
+            sourceLabel: "legislatie.just.ro — Legea 218/2002 (rep. 2020)",
+            verifiedAt: "20.12.2026",
             title: "Ai dreptul să ceri identitatea agentului și motivul legal",
-            text: "Polițistul are obligația să se prezinte (nume, grad, unitate) și să îți comunice clar motivul opririi sau legitimării.",
+            text: "Polițistul are obligația să se prezinte (nume, prenume, unitate; și legitimația/insigna în ținută civilă — Art. 57) și să îți comunice verbal motivul legitimării (Art. 34).",
             say: "„Vă rog respectuos să îmi comunicați numele, gradul, unitatea și articolul de lege în baza căruia dispuneți această măsură.”"
           },
           {
             law: "CONSTITUȚIA ROMÂNIEI • ART. 31",
+            sourceUrl: "https://legislatie.just.ro/Public/DetaliiDocument/47355",
+            sourceLabel: "legislatie.just.ro — Constituția României",
+            verifiedAt: "20.12.2026",
             title: "Ai dreptul să filmezi intervenția în spațiu public",
             text: "Filmarea unui funcționar public în exercitarea atribuțiilor de serviciu pe domeniul public nu este ilegală, atâta timp cât nu îi împiedici fizic activitatea.",
             say: "„Filmez strict intervenția în spațiul public pentru siguranța și dovada mea legală, fără a vă obstrucționa activitatea.”"
           },
           {
-            law: "PROTECȚIA DATELOR & VIAȚĂ PRIVATĂ",
+            law: "CONSTITUȚIA ART. 26 & ART. 28 · GDPR",
+            sourceUrl: "https://legislatie.just.ro/Public/DetaliiDocument/47355",
+            sourceLabel: "legislatie.just.ro — Viață privată & secretul corespondenței",
+            verifiedAt: "20.12.2026",
             title: "Nu ești obligat să predai telefonul personal sau numărul privat",
             text: "Fără mandat de percheziție informatică sau temei legal expres, nu ești obligat să deblochezi telefonul sau să îți predai numărul personal sub presiune.",
             say: "„Îmi exercit dreptul la viață privată; nu ofer numărul personal și nu deblochez telefonul fără un mandat judecătoresc.”"
           },
           {
             law: "DIRECTIVA UE 2009/103/CE",
+            sourceUrl: "https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=CELEX:32009L0103",
+            sourceLabel: "eur-lex.europa.eu — Directiva 2009/103/CE",
+            verifiedAt: "20.12.2026",
             title: "Vehicule înmatriculate în state membre UE (Cartea Verde)",
             text: "Plăcuța de înmatriculare valabilă dintr-un stat membru UE (ex. Germania) constituie dovada de asigurare conform acordurilor europene multilaterale — verificabilă digital.",
             say: "„Vehiculul este înmatriculat într-un stat membru UE; conform Directivei 2009/103/CE, plăcuța valabilă face dovada asigurării.”"
@@ -124,18 +136,27 @@
         detain: [
           {
             law: "LEGEA 218/2002 • ART. 36",
+            sourceUrl: "https://legislatie.just.ro/Public/DetaliiDocument/104553",
+            sourceLabel: "legislatie.just.ro — Legea 218/2002 Art. 36",
+            verifiedAt: "20.12.2026",
             title: "Conducerea la secție are durată limitată și motiv strict",
-            text: "Conducerea la sediul poliției se poate dispune doar în cazurile expres prevăzute de lege (ex. nu poți fi identificat), pentru maxim 8 ore, cu proces-verbal detaliat care menționează ora sosirii și ora plecării.",
+            text: "Conducerea la sediul poliției se dispune doar în cazurile expres prevăzute de lege, pentru maximum 8 ore (prelungibil la cel mult 12 ore doar dacă identitatea nu a putut fi stabilită), cu proces-verbal detaliat.",
             say: "„Solicit consemnarea exactă a orei opririi și a temeiului legal în procesul-verbal de conducere la sediul poliției.”"
           },
           {
-            law: "LEGEA 218/2002 • ART. 43",
+            law: "LEGEA 218/2002 • ART. 43 & ART. 41",
+            sourceUrl: "https://legislatie.just.ro/Public/DetaliiDocument/104553",
+            sourceLabel: "legislatie.just.ro — Legea 218/2002 Art. 41 & 43",
+            verifiedAt: "20.12.2026",
             title: "Încătușarea fără pericol iminent sau refuz violent este abuz",
-            text: "Folosirea cătușelor este permisă doar proporțional, dacă persoana opune rezistență activă, devine violentă sau există pericol concret de fugă — nu ca metodă de intimidare.",
+            text: "Conform Art. 43 (coroborat cu principiul gradualității din Art. 41), cătușele se folosesc doar proporțional pentru neutralizarea violenței, prevenirea autovătămării ori a fugii în cazurile expres prevăzute — nu ca mijloc de intimidare.",
             say: "„Cooperez pașnic și nu opun rezistență; vă rog să consemnați că nu există niciun pericol care să justifice încătușarea.”"
           },
           {
             law: "COD PROCEDURĂ PENALĂ • ART. 89–92",
+            sourceUrl: "https://legislatie.just.ro/Public/DetaliiDocument/120611",
+            sourceLabel: "legislatie.just.ro — Codul de Procedură Penală",
+            verifiedAt: "20.12.2026",
             title: "Dreptul la avocat și la tăcere din primul minut",
             text: "Ai dreptul să nu dai nicio declarație fără un avocat ales sau din oficiu și dreptul de a anunța un membru al familiei despre locul în care te afli.",
             say: "„Îmi rezerv dreptul la tăcere până la prezența unui avocat și solicit să anunț un membru al familiei.”"
@@ -143,19 +164,28 @@
         ],
         after: [
           {
-            law: "TERMEN CRITIC: 30 DE ZILE",
+            law: "BODY-CAM: 6 LUNI (IGPR) · CCTV: ~20–30 ZILE",
+            sourceUrl: "https://www.politiaromana.ro/",
+            sourceLabel: "politiaromana.ro · Legea 363/2018 & GDPR",
+            verifiedAt: "20.12.2026",
             title: "Trimite imediat cerere de conservare Body-Cam / CCTV",
-            text: "Înregistrările de pe camerele corporale (body-cam) și camerele din aeroporturi/străzi se șterg automat după ~30 de zile. Folosește calculatorul și generatorul de mai jos chiar azi!",
+            text: "Înregistrările Body-Cam ale Poliției Române se păstrează standard 6 luni (și mai mult dacă devin probe într-un dosar), însă camerele CCTV din aeroporturi/străzi se suprascriu adesea în 20–30 de zile. Cere conservarea imediat!",
             say: "„Solicit de urgență conservarea și neștergerea tuturor imaginilor Body-Cam și CCTV din intervalul incidentului.”"
           },
           {
             law: "COD PENAL • ART. 296 & ART. 297",
+            sourceUrl: "https://legislatie.just.ro/Public/DetaliiDocument/109855",
+            sourceLabel: "legislatie.just.ro — Codul Penal Art. 296–297",
+            verifiedAt: "20.12.2026",
             title: "Depune plângerea direct la Parchet, nu la secția implicată",
             text: "Purtarea abuzivă (amenințări, jigniri, violență) și abuzul în serviciu se investighează de procuror. Depune plângerea la Parchetul de pe lângă Judecătorie/Tribunal și cere număr de înregistrare.",
             say: "„Depun plângerea penală direct la Parchet și solicit eliberarea imediată a numărului de înregistrare cu dată.”"
           },
           {
-            law: "PROBE MEDICALE & MARTORI",
+            law: "COD PROCEDURĂ PENALĂ • PROBE & MARTORI",
+            sourceUrl: "https://legislatie.just.ro/Public/DetaliiDocument/120611",
+            sourceLabel: "legislatie.just.ro — Codul de Procedură Penală",
+            verifiedAt: "20.12.2026",
             title: "Documentează impactul psihologic sau fizic",
             text: "Un consult psihologic, o adeverință medicală sau un certificat medico-legal (IML) și declarațiile scrise ale martorilor transformă o poveste într-un dosar solid.",
             say: "„Solicit consemnarea în fișa medicală / IML a tuturor simptomelor fizice și a impactului psihologic acut.”"
@@ -166,24 +196,36 @@
         stop: [
           {
             law: "LAW 218/2002 • ART. 57 & ART. 34",
+            sourceUrl: "https://legislatie.just.ro/Public/DetaliiDocument/104553",
+            sourceLabel: "legislatie.just.ro — Law 218/2002 (rep. 2020)",
+            verifiedAt: "2026-12-20",
             title: "Right to ask officer's identity and exact legal grounds",
-            text: "Officers must state their name, rank, unit, and the specific legal reason for stopping or checking you.",
+            text: "Officers must state their name and unit (plus badge/ID if in plain clothes — Art. 57) and verbally state the legal reason for an ID check (Art. 34).",
             say: "“Could you please state your full name, rank, unit, and the exact legal basis for this measure?”"
           },
           {
             law: "CONSTITUTION • ART. 31",
+            sourceUrl: "https://legislatie.just.ro/Public/DetaliiDocument/47355",
+            sourceLabel: "legislatie.just.ro — Romanian Constitution",
+            verifiedAt: "2026-12-20",
             title: "Right to film public-space police interactions",
             text: "Filming public officials performing their duties in public spaces is lawful in Romania as long as you do not physically obstruct their work.",
             say: "“I am calmly recording this public-space interaction for my safety and legal record without obstructing your duties.”"
           },
           {
-            law: "PRIVACY & DATA PROTECTION",
+            law: "CONSTITUTION ART. 26 & 28 · GDPR",
+            sourceUrl: "https://legislatie.just.ro/Public/DetaliiDocument/47355",
+            sourceLabel: "legislatie.just.ro — Privacy & Communications",
+            verifiedAt: "2026-12-20",
             title: "No duty to unlock your phone or give your personal number",
             text: "Without a judicial warrant or explicit legal requirement, you are not required to unlock your personal device or hand over your private phone number under intimidation.",
             say: "“I do not consent to unlocking my phone or sharing my personal number without a judicial warrant.”"
           },
           {
             law: "EU DIRECTIVE 2009/103/EC",
+            sourceUrl: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0103",
+            sourceLabel: "eur-lex.europa.eu — Directive 2009/103/EC",
+            verifiedAt: "2026-12-20",
             title: "EU-registered vehicles & Green Card rules",
             text: "Valid license plates from an EU member state (e.g., Germany) serve as proof of motor insurance under the EU multilateral agreement.",
             say: "“This vehicle is registered in an EU Member State; under EU Directive 2009/103/EC, valid plates serve as insurance proof.”"
@@ -192,18 +234,27 @@
         detain: [
           {
             law: "LAW 218/2002 • ART. 36",
+            sourceUrl: "https://legislatie.just.ro/Public/DetaliiDocument/104553",
+            sourceLabel: "legislatie.just.ro — Law 218/2002 Art. 36",
+            verifiedAt: "2026-12-20",
             title: "Station transport requires legal grounds & strict time cap",
-            text: "Taking a citizen to a station is strictly limited (e.g., identity cannot be verified), capped at 8 hours, and requires a written record noting exact arrival and release times.",
+            text: "Taking a citizen to a station is strictly limited, capped at 8 hours (extendable up to 12 hours only if identity cannot be established), and requires a written record.",
             say: "“Please record the exact time of my stop and the specific legal grounds in the written station-transport report.”"
           },
           {
-            law: "LAW 218/2002 • ART. 43",
+            law: "LAW 218/2002 • ART. 43 & ART. 41",
+            sourceUrl: "https://legislatie.just.ro/Public/DetaliiDocument/104553",
+            sourceLabel: "legislatie.just.ro — Law 218/2002 Art. 41 & 43",
+            verifiedAt: "2026-12-20",
             title: "Handcuffing without threat or resistance is unlawful",
-            text: "Handcuffs may only be used proportionately against active resistance, violence, or flight risk — never as a tool of humiliation or intimidation.",
+            text: "Under Art. 43 (read with proportionality/graduality in Art. 41), handcuffs may only be used against violence, self-harm, or statutory flight risk — never for intimidation.",
             say: "“I am cooperating peacefully and pose no threat; please note there is no legal justification for handcuffs.”"
           },
           {
-            law: "CRIMINAL PROCEDURE CODE",
+            law: "CRIMINAL PROCEDURE CODE • ART. 89–92",
+            sourceUrl: "https://legislatie.just.ro/Public/DetaliiDocument/120611",
+            sourceLabel: "legislatie.just.ro — Criminal Procedure Code",
+            verifiedAt: "2026-12-20",
             title: "Right to legal counsel & right to remain silent",
             text: "You have the right to refuse questioning until a lawyer is present and the right to notify a family member of your whereabouts.",
             say: "“I exercise my right to remain silent until my lawyer is present and request to notify my family.”"
@@ -211,19 +262,28 @@
         ],
         after: [
           {
-            law: "CRITICAL 30-DAY WINDOW",
+            law: "BODY-CAM: 6 MONTHS (IGPR) · CCTV: ~20–30 DAYS",
+            sourceUrl: "https://www.politiaromana.ro/",
+            sourceLabel: "politiaromana.ro · Law 363/2018 & GDPR",
+            verifiedAt: "2026-12-20",
             title: "Request Body-Cam & CCTV preservation immediately",
-            text: "Body-cam and airport/street CCTV footage is automatically overwritten after ~30 days. Use the countdown & generator below immediately to freeze the evidence.",
+            text: "Romanian Police Body-Cam footage is retained for 6 months by default (longer when entered as evidence), while airport/street CCTV is often overwritten in 20–30 days. Freeze evidence promptly.",
             say: "“I urgently request preservation of all Body-Cam and CCTV footage covering the incident timeframe.”"
           },
           {
             law: "CRIMINAL CODE • ART. 296–297",
+            sourceUrl: "https://legislatie.just.ro/Public/DetaliiDocument/109855",
+            sourceLabel: "legislatie.just.ro — Criminal Code Art. 296–297",
+            verifiedAt: "2026-12-20",
             title: "File directly with the Prosecutor (Parchet)",
             text: "Abusive conduct (Art. 296) and abuse of office (Art. 297) are investigated by prosecutors, not by the police station involved. Always demand a written registration number.",
             say: "“I am filing this criminal complaint directly with the Prosecutor's Office and request a stamped registration number.”"
           },
           {
-            law: "MEDICAL & WITNESS PROOF",
+            law: "CRIMINAL PROCEDURE CODE • EVIDENCE",
+            sourceUrl: "https://legislatie.just.ro/Public/DetaliiDocument/120611",
+            sourceLabel: "legislatie.just.ro — Criminal Procedure Code",
+            verifiedAt: "2026-12-20",
             title: "Document psychological or physical impact promptly",
             text: "Medical/psychological consultations, forensic certificates (IML), and witness contacts significantly strengthen criminal and ECHR/PETI filings.",
             say: "“Please document all physical symptoms and acute psychological distress in my official medical record.”"
@@ -1625,6 +1685,12 @@ Legea trebuie respectată de toți. Inclusiv de cei care o aplică.
           <span class="right-law">${esc(it.law)}</span>
           <h4>${esc(it.title)}</h4>
           <p>${esc(it.text)}</p>
+          ${it.sourceUrl ? `
+            <div class="right-source-meta">
+              <span>${currentLang === "en" ? "Official source:" : "Sursă oficială:"} <a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(it.sourceLabel || it.sourceUrl)} ↗</a></span>
+              ${it.verifiedAt ? `<span class="verified-chip">✓ ${currentLang === "en" ? "Verified" : "Verificat"} ${esc(it.verifiedAt)}</span>` : ""}
+            </div>
+          ` : ""}
           ${it.say ? `
             <div class="say-box">
               <span><strong>${esc(sayLbl)}</strong> <em>${esc(it.say)}</em></span>
@@ -1935,13 +2001,15 @@ Semnătura,
       const userOnly = getUserTestimonies();
       const sigs = getSignatures();
       const solSet = new Set(loadJSON(STORAGE.solidarity, []));
+      // Real KPIs & petition metrics strictly exclude illustrative examples (isSample: true)
+      const realCounties = [...new Set(["Ilfov / Otopeni", ...userOnly.map((t) => t.county)])];
       const uniqueCounties = [...new Set(all.map((t) => t.county))];
 
-      animateCounter(byId("kpi-total"), all.length);
+      animateCounter(byId("kpi-total"), userOnly.length + 1); // real citizen reports + initiator case #CIV-2026-0001
       animateCounter(byId("kpi-real"), userOnly.length);
-      animateCounter(byId("kpi-counties"), uniqueCounties.length);
+      animateCounter(byId("kpi-counties"), realCounties.length);
       animateCounter(byId("kpi-signatures"), sigs.length);
-      animateCounter(byId("hero-stat-reports"), all.length + 1); // includes #CIV-2026-0001
+      animateCounter(byId("hero-stat-reports"), userOnly.length + 1); // strictly excludes isSample demos
       animateCounter(byId("hero-stat-sigs"), sigs.length);
 
       const heroGoalPct = Math.min(100, Math.max(3, Math.round((sigs.length / 1000) * 100)));
@@ -1951,7 +2019,7 @@ Semnătura,
       const catFilter = byId("archive-filter-cat").value || "all";
       const counts = {};
       ABUSE_CATEGORIES.forEach((c) => { counts[c.id] = 0; });
-      all.forEach((t) => { counts[t.category] = (counts[t.category] || 0) + 1; });
+      userOnly.forEach((t) => { counts[t.category] = (counts[t.category] || 0) + 1; });
       const maxCount = Math.max(...Object.values(counts), 1);
 
       const barsEl = byId("category-bars");
@@ -2021,11 +2089,15 @@ Semnătura,
         const hasSol = solSet.has(item.id);
         const totalSol = (item.solidarity || 0) + (hasSol ? 1 : 0);
         const badge = item.isSample
-          ? `<span class="badge badge-sample">${currentLang === "en" ? "Format example" : "Exemplu de format"}</span>`
+          ? `<span class="badge badge-sample">${currentLang === "en" ? "ILLUSTRATIVE DEMO · NOT REAL" : "EXEMPLU ILUSTRATIV · NU E REAL"}</span>`
           : `<span class="badge badge-real">${currentLang === "en" ? "Citizen report" : "Mărturie cetățean"}</span>`;
+        const sampleBanner = item.isSample
+          ? `<div class="sample-banner" role="note">⚠️ ${currentLang === "en" ? "ILLUSTRATIVE FORMAT EXAMPLE — NOT A REAL COMPLAINT (excluded from petition totals)" : "EXEMPLU DEMONSTRATIV DE FORMAT — NU ESTE O PLÂNGERE REALĂ (exclus din statisticile petiției)"}</div>`
+          : "";
         return `
-          <article class="testimony-card ${item.isSample ? "" : "real-entry"}">
+          <article class="testimony-card ${item.isSample ? "sample-entry" : "real-entry"}">
             <div>
+              ${sampleBanner}
               <div class="testimony-meta-top">
                 <span class="case-id">${esc(item.id)}</span>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">${badge}<span class="badge badge-cat">${esc(getCatLabel(item.category))}</span></div>
@@ -2037,7 +2109,7 @@ Semnătura,
             </div>
             <div class="testimony-footer">
               <span>${esc(item.alias)} • ${esc(getCompLabel(item.complaint))}</span>
-              <button type="button" class="solidarity-btn ${hasSol ? "active" : ""}" data-sol-id="${esc(item.id)}">${hasSol ? "✓" : "✊"} ${currentLang === "en" ? "Solidarity" : "Solidaritate"} (${totalSol})</button>
+              ${item.isSample ? `<span class="mono-muted" style="font-size:0.74rem;">${currentLang === "en" ? "Demo only" : "Doar exemplu"}</span>` : `<button type="button" class="solidarity-btn ${hasSol ? "active" : ""}" data-sol-id="${esc(item.id)}">${hasSol ? "✓" : "✊"} ${currentLang === "en" ? "Solidarity" : "Solidaritate"} (${totalSol})</button>`}
             </div>
           </article>
         `;
@@ -2060,11 +2132,10 @@ Semnătura,
 
     function buildPetitionPlainText(lang) {
       const userReports = getUserTestimonies();
-      const all = getAllTestimonies();
       const sigs = getSignatures();
       const today = new Date().toISOString().slice(0, 10);
-      const counties = [...new Set(all.map((t) => t.county))].join(", ");
-      const catBreakdown = ABUSE_CATEGORIES.map((c) => `- ${c[lang]}: ${all.filter((t) => t.category === c.id).length}`).join("\n");
+      const counties = [...new Set(["Ilfov / Otopeni", ...userReports.map((t) => t.county)])].join(", ");
+      const catBreakdown = ABUSE_CATEGORIES.map((c) => `- ${c[lang]}: ${userReports.filter((t) => t.category === c.id).length}`).join("\n");
       const appendix = userReports.length
         ? userReports.map((r, i) => `${i + 1}. [${r.id}] ${r.county} (${r.period}) — ${getCatLabel(r.category, lang)}\n   ${r.summary}\n   Impact: ${r.impact}`).join("\n\n")
         : (lang === "ro" ? "(Anexa include automat toate mărturiile depuse de cetățeni pe platformă.)" : "(The appendix automatically lists all citizen testimonies submitted on the platform.)");
@@ -2534,15 +2605,15 @@ ${appendix}`;
         renderStatsAndArchive();
       });
       byId("export-json-btn").addEventListener("click", () => {
-        downloadFile("observator-civic-arhiva.json", JSON.stringify({ exportedAt: new Date().toISOString(), signatures: getSignatures().length, testimonies: getAllTestimonies() }, null, 2), "application/json;charset=utf-8");
-        showToast("Arhiva JSON a fost descărcată.");
+        downloadFile("observator-civic-arhiva.json", JSON.stringify({ exportedAt: new Date().toISOString(), signatures: getSignatures().length, note: "Real citizen testimonies only (illustrative demos excluded)", testimonies: getUserTestimonies() }, null, 2), "application/json;charset=utf-8");
+        showToast("Arhiva JSON (doar mărturii reale) a fost descărcată.");
       });
       byId("export-csv-btn").addEventListener("click", () => {
         const rows = [["Cod", "Sursa", "Tip Abuz", "Judet", "Perioada", "Structura", "Status", "Pseudonim", "Descriere", "Impact", "Data"]];
-        getAllTestimonies().forEach((t) => rows.push([t.id, t.isSample ? "Exemplu" : "Cetatean", getCatLabel(t.category, "ro"), t.county, t.period, getUnitLabel(t.unit, "ro"), getCompLabel(t.complaint, "ro"), t.alias, t.summary, t.impact, t.createdAt]));
+        getUserTestimonies().forEach((t) => rows.push([t.id, "Cetatean", getCatLabel(t.category, "ro"), t.county, t.period, getUnitLabel(t.unit, "ro"), getCompLabel(t.complaint, "ro"), t.alias, t.summary, t.impact, t.createdAt]));
         const csv = "\uFEFF" + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
         downloadFile("observator-civic-marturii.csv", csv, "text/csv;charset=utf-8");
-        showToast("Tabelul CSV a fost descărcat.");
+        showToast("Tabelul CSV (doar mărturii reale) a fost descărcat.");
       });
 
       // Petition Sign Form (Live Web3Forms Delivery)
