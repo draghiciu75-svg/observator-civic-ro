@@ -290,6 +290,7 @@
 
     .btn-exit {
       display: inline-flex;
+      text-decoration: none;
       align-items: center;
       gap: 6px;
       padding: 7px 11px;

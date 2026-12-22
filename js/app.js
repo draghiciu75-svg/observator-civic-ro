@@ -2016,6 +2016,10 @@ Semnătura,
       const dict = UI_STRINGS[currentLang];
       document.querySelectorAll("[data-i18n]").forEach((el) => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
       document.querySelectorAll("[data-i18n-html]").forEach((el) => { if (dict[el.dataset.i18nHtml]) el.innerHTML = dict[el.dataset.i18nHtml]; });
+      document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+        const key = el.dataset.i18nAria;
+        if (dict[key]) el.setAttribute("aria-label", dict[key]);
+      });
       document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === currentLang));
       populateSelects();
       if (byId("story-timeline")) setTimelineStep(activeTimelineStep);
@@ -2050,9 +2054,13 @@ Semnătura,
       animateCounter(byId("hero-stat-reports"), userOnly.length + 1); // strictly excludes isSample demos
       animateCounter(byId("hero-stat-sigs"), sigs.length);
 
-      const heroGoalPct = Math.min(100, Math.max(3, Math.round((sigs.length / 1000) * 100)));
-      byId("hero-mini-fill").style.width = `${heroGoalPct}%`;
-      byId("hero-goal-pct").textContent = `${sigs.length} / 1.000`;
+      const heroMiniFill = byId("hero-mini-fill");
+      const heroGoalLabel = byId("hero-goal-pct");
+      if (heroMiniFill && heroGoalLabel) {
+        const heroProgress = Math.min(100, Math.max(3, Math.round((sigs.length / 1000) * 100)));
+        heroMiniFill.style.width = `${heroProgress}%`;
+        heroGoalLabel.textContent = `${sigs.length} / 1.000`;
+      }
 
       const catFilter = byId("archive-filter-cat").value || "all";
       const counts = {};
@@ -2349,7 +2357,13 @@ ${appendix}`;
         byId("menu-toggle").setAttribute("aria-expanded", String(open));
       });
       byId("mobile-drawer").querySelectorAll("a").forEach((a) => a.addEventListener("click", () => byId("mobile-drawer").classList.remove("open")));
-      byId("quick-exit-btn").addEventListener("click", () => window.location.replace("https://www.google.com"));
+      const quickExitButton = byId("quick-exit-btn");
+      if (quickExitButton) {
+        quickExitButton.addEventListener("click", (event) => {
+          event.preventDefault();
+          window.location.replace("https://www.google.com");
+        });
+      }
 
       document.querySelectorAll(".lang-btn").forEach((btn) => {
         btn.addEventListener("click", () => {

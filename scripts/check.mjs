@@ -56,6 +56,12 @@ for (const htmlRel of ["index.html", "marturia-mea.html", "protest-public.html",
   if (!/http-equiv="Content-Security-Policy"/i.test(html)) {
     fail(`Missing CSP meta tag in ${htmlRel}`);
   }
+  if (htmlRel !== "confidentialitate.html") {
+    const quickExitTag = html.match(/<a\b[^>]*\bid="quick-exit-btn"[^>]*>/i);
+    if (!quickExitTag || !/href="https:\/\/www\.google\.com"/i.test(quickExitTag[0])) {
+      fail(`Missing no-JS quick exit link in ${htmlRel}`);
+    }
+  }
   for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
     if (!/\balt\s*=/i.test(m[0])) fail(`Missing alt on <img> in ${htmlRel}`);
   }
