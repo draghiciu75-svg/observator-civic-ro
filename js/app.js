@@ -752,7 +752,10 @@
         });
         navLinks.forEach((a) => {
           const href = a.getAttribute("href");
-          a.classList.toggle("active", Boolean(activeId && href === `#${activeId}`));
+          const isActive = Boolean(activeId && href === `#${activeId}`);
+          a.classList.toggle("active", isActive);
+          if (isActive) a.setAttribute("aria-current", "location");
+          else a.removeAttribute("aria-current");
         });
       }
 
@@ -760,7 +763,8 @@
       onScroll();
 
       byId("back-to-top-btn").addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
       });
 
       // Double-ESC Quick Exit safety shortcut (single ESC closes open modals first)
@@ -966,15 +970,21 @@
       `).join("");
     }
 
+    let emergencyReturnFocus = null;
+
     function openEmergencyModal() {
+      emergencyReturnFocus = document.activeElement;
       renderEmergencyCards();
       byId("emergency-modal").hidden = false;
       document.body.style.overflow = "hidden";
+      byId("emergency-close-btn").focus();
     }
 
     function closeEmergencyModal() {
       byId("emergency-modal").hidden = true;
       document.body.style.overflow = "";
+      if (emergencyReturnFocus instanceof HTMLElement) emergencyReturnFocus.focus();
+      emergencyReturnFocus = null;
     }
 
     /* ================= VIDEO HUB (INDEXEDDB + EMBEDS + CINEMA MODAL) ================= */
@@ -1086,6 +1096,8 @@
       return (map[cat] || map.dovezi)[currentLang] || cat;
     }
 
+    let cinemaReturnFocus = null;
+
     function openCinemaModal(videoItem, resolvedSrc) {
       const modal = byId("cinema-modal");
       const stage = byId("cinema-stage");
@@ -1094,6 +1106,7 @@
 
       titleEl.textContent = currentLang === "en" && videoItem.titleEn ? videoItem.titleEn : videoItem.title;
       capEl.textContent = (currentLang === "en" && videoItem.descEn ? videoItem.descEn : videoItem.desc) || "";
+      cinemaReturnFocus = document.activeElement;
 
       if (videoItem.source === "indexeddb") {
         stage.innerHTML = `<video controls autoplay playsinline src="${esc(resolvedSrc)}"></video>`;
@@ -1112,6 +1125,7 @@
       }
       modal.hidden = false;
       document.body.style.overflow = "hidden";
+      byId("cinema-close-btn").focus();
     }
 
     function closeCinemaModal() {
@@ -1119,6 +1133,8 @@
       byId("cinema-stage").innerHTML = "";
       modal.hidden = true;
       document.body.style.overflow = "";
+      if (cinemaReturnFocus instanceof HTMLElement) cinemaReturnFocus.focus();
+      cinemaReturnFocus = null;
     }
 
     async function renderVideos() {
@@ -2226,10 +2242,47 @@ ${appendix}`;
       `).join("");
     }
 
+    function initTabLists() {
+      document.querySelectorAll('[role="tablist"]').forEach((list) => {
+        const tabs = Array.from(list.querySelectorAll("button"));
+        if (!tabs.length) return;
+
+        const sync = (activeTab) => {
+          tabs.forEach((tab) => {
+            const selected = activeTab ? tab === activeTab : tab.classList.contains("active");
+            tab.setAttribute("role", "tab");
+            tab.setAttribute("aria-selected", String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+          });
+        };
+
+        sync();
+        list.addEventListener("click", (event) => {
+          const tab = event.target.closest("button");
+          if (tab && tabs.includes(tab)) sync(tab);
+        });
+        list.addEventListener("keydown", (event) => {
+          const current = event.target.closest("button");
+          if (!current || !tabs.includes(current)) return;
+          const currentIndex = tabs.indexOf(current);
+          let nextIndex = null;
+          if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
+          if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+          if (event.key === "Home") nextIndex = 0;
+          if (event.key === "End") nextIndex = tabs.length - 1;
+          if (nextIndex === null) return;
+          event.preventDefault();
+          tabs[nextIndex].focus();
+          tabs[nextIndex].click();
+        });
+      });
+    }
+
     /* ================= INIT EVENTS ================= */
     document.addEventListener("DOMContentLoaded", () => {
       initDynamicMotion();
       initScrollSpyAndChrome();
+      initTabLists();
       initShareBar();
 
       // Interactive Playable Story Timeline
@@ -2344,7 +2397,13 @@ ${appendix}`;
       const toggleUploader = (forceState) => {
         const nextHidden = typeof forceState === "boolean" ? !forceState : !uploaderDrawer.hidden;
         uploaderDrawer.hidden = nextHidden;
-        if (!nextHidden) uploaderDrawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        byId("toggle-video-uploader-btn").setAttribute("aria-expanded", String(!nextHidden));
+        if (nextHidden) {
+          byId("toggle-video-uploader-btn").focus();
+        } else {
+          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          uploaderDrawer.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+        }
       };
       byId("toggle-video-uploader-btn").addEventListener("click", () => toggleUploader());
       byId("close-video-uploader-btn").addEventListener("click", () => toggleUploader(false));

@@ -77,6 +77,7 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#top">Sari la conținut</a>
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- Floating Quick Action Dock (appears on scroll) -->
@@ -543,7 +544,7 @@
             </p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" id="toggle-video-uploader-btn" class="btn btn-crimson btn-sm" data-i18n="btnAddVideo">+ Adaugă video</button>
+            <button type="button" id="toggle-video-uploader-btn" class="btn btn-crimson btn-sm" data-i18n="btnAddVideo" aria-controls="video-uploader-drawer" aria-expanded="false">+ Adaugă video</button>
             <button type="button" id="export-videos-code-btn" class="btn btn-outline btn-sm" data-i18n="btnExportVideos">📋 Exportă lista video</button>
           </div>
         </div>

@@ -46,6 +46,8 @@
     h1, h2, h3 { font-family: var(--font-serif); letter-spacing: -0.02em; color: var(--navy); }
     a { color: inherit; }
     :focus-visible { outline: 3px solid rgba(200, 30, 30, 0.45); outline-offset: 2px; }
+    .skip-link { position: absolute; left: 16px; top: -70px; z-index: 1000; background: var(--surface); color: var(--navy); padding: 10px 14px; border-radius: 8px; font-weight: 700; text-decoration: none; box-shadow: var(--shadow-md); }
+    .skip-link:focus { top: 16px; }
     .container { max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
 
     /* ================= SCROLL REVEAL CHOREOGRAPHY ================= */
