@@ -1,6 +1,10 @@
 # Changelog — Observator Civic România
 
 ## [Unreleased]
+### Quick Exit & Page Initialization
+- Added a no-JavaScript Google fallback for “Ieșire rapidă” on every page, while preserving the JavaScript `replace` behavior when available.
+- Guarded hero statistics on the archive page to prevent missing-element initialization errors.
+
 ### Multipage & Content
 - Converted the single-page site into dedicated HTML pages for each rubric, with a homepage overview and section-specific SVG illustrations.
 - Added page-aware JavaScript initialization, updated navigation links, sitemap and README.
