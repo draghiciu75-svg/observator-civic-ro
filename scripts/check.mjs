@@ -46,7 +46,7 @@ for (const rel of allFiles) {
 pass(`Checked ${allFiles.length} files for clean ASCII names`);
 
 // 3. Verify HTML pages
-for (const htmlRel of ["index.html", "confidentialitate.html"]) {
+for (const htmlRel of ["index.html", "marturia-mea.html", "protest-public.html", "dosar-public.html", "videouri.html", "drepturi.html", "raporteaza.html", "generator-legal.html", "arhiva.html", "petitie.html", "kit-promovare.html", "resurse.html", "confidentialitate.html"]) {
   const abs = path.join(ROOT, htmlRel);
   if (!fs.existsSync(abs)) {
     fail(`Missing ${htmlRel}`);
