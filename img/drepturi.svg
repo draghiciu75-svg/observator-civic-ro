@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title">
+<title id="title">Drepturi</title>
+<rect width="600" height="360" rx="28" fill="#f6f4ef"/>
+<rect x="10" y="10" width="580" height="340" rx="22" fill="none" stroke="#0b111c" stroke-width="6"/>
+
+<path d="M300 50l120 45v90c0 80-55 125-120 145-65-20-120-65-120-145v-90z" fill="#121b2b" stroke="#0b111c" stroke-width="6"/>
+<path d="M300 100v130M240 140h120" stroke="#bd9564" stroke-width="10" stroke-linecap="round"/>
+<path d="M240 140l-35 60h70zM360 140l-35 60h70z" fill="#c81e1e"/>
+<circle cx="300" cy="100" r="16" fill="#bd9564"/>
+
+</svg>

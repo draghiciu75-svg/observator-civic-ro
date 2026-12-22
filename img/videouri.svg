@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title">
+<title id="title">Videouri</title>
+<rect width="600" height="360" rx="28" fill="#f6f4ef"/>
+<rect x="10" y="10" width="580" height="340" rx="22" fill="none" stroke="#0b111c" stroke-width="6"/>
+
+<rect x="90" y="70" width="420" height="220" rx="24" fill="#0b111c"/>
+<circle cx="300" cy="180" r="70" fill="#c81e1e"/>
+<path d="M280 140l70 40-70 40z" fill="#fffefa"/>
+<path d="M120 100h40M120 130h40M120 160h40M120 190h40M120 220h40M120 250h40" stroke="#bd9564" stroke-width="8" stroke-linecap="round"/>
+<path d="M440 100h40M440 130h40M440 160h40M440 190h40M440 220h40M440 250h40" stroke="#bd9564" stroke-width="8" stroke-linecap="round"/>
+
+</svg>

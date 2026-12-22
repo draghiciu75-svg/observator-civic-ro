@@ -1,6 +1,10 @@
 # Changelog — Observator Civic România
 
 ## [Unreleased]
+### Multipage & Content
+- Converted the single-page site into dedicated HTML pages for each rubric, with a homepage overview and section-specific SVG illustrations.
+- Added page-aware JavaScript initialization, updated navigation links, sitemap and README.
+
 ### Accessibility & Dynamic UX
 - Added a keyboard-friendly skip link, `aria-current` navigation state, and keyboard-accessible tab lists with `aria-selected`.
 - Added focus management and focus restoration for emergency and video modals.

@@ -1301,20 +1301,24 @@
       const textRo = "Nu ești singur — Observator Civic adună mărturii anonime, ghid de drepturi și petiția națională & UE împotriva abuzurilor poliției: ";
       const encUrl = encodeURIComponent(SITE_URL);
       const encMsg = encodeURIComponent(textRo + SITE_URL);
-      byId("share-wa").href = `https://wa.me/?text=${encMsg}`;
-      byId("share-tg").href = `https://t.me/share/url?url=${encUrl}&text=${encodeURIComponent(textRo)}`;
-      byId("share-x").href = `https://x.com/intent/post?text=${encodeURIComponent(textRo)}&url=${encUrl}`;
-      byId("share-li").href = `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`;
-      byId("share-copy").addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(SITE_URL); } catch {}
-        showToast(currentLang === "en" ? "Platform link copied!" : "Linkul platformei a fost copiat!");
-      });
+      if (byId("share-wa")) {
+        byId("share-wa").href = `https://wa.me/?text=${encMsg}`;
+        byId("share-tg").href = `https://t.me/share/url?url=${encUrl}&text=${encodeURIComponent(textRo)}`;
+        byId("share-x").href = `https://x.com/intent/post?text=${encodeURIComponent(textRo)}&url=${encUrl}`;
+        byId("share-li").href = `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`;
+        byId("share-copy").addEventListener("click", async () => {
+          try { await navigator.clipboard.writeText(SITE_URL); } catch {}
+          showToast(currentLang === "en" ? "Platform link copied!" : "Linkul platformei a fost copiat!");
+        });
+      }
 
       const protestShareMsg = "PROTEST PUBLIC: Când ceri respectarea legii, nu ar trebui să fii amenințat de cei care trebuie să o aplice! (22 iulie 2026, Otopeni) — ";
       const protestUrl = `${SITE_URL}#protest-public`;
-      byId("protest-share-wa").href = `https://wa.me/?text=${encodeURIComponent(protestShareMsg + protestUrl)}`;
-      byId("protest-share-fb").href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(protestUrl)}`;
-      byId("protest-share-x").href = `https://x.com/intent/post?text=${encodeURIComponent(protestShareMsg)}&url=${encodeURIComponent(protestUrl)}`;
+      if (byId("protest-share-wa")) {
+        byId("protest-share-wa").href = `https://wa.me/?text=${encodeURIComponent(protestShareMsg + protestUrl)}`;
+        byId("protest-share-fb").href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(protestUrl)}`;
+        byId("protest-share-x").href = `https://x.com/intent/post?text=${encodeURIComponent(protestShareMsg)}&url=${encodeURIComponent(protestUrl)}`;
+      }
     }
 
     function buildProtestPlainText(lang) {
@@ -1961,31 +1965,49 @@ Semnătura,
 
     /* ================= SELECTS & LANGUAGE ================= */
     function populateSelects() {
-      const prevCat = byId("rep-category").value;
-      const prevFilterCat = byId("archive-filter-cat").value || "all";
-      const prevUnit = byId("rep-unit").value;
-      const prevComp = byId("rep-complaint").value;
-      const prevMonth = byId("rep-month").value;
+      const repCategory = byId("rep-category");
+      const archiveFilter = byId("archive-filter-cat");
+      const repUnit = byId("rep-unit");
+      const repComplaint = byId("rep-complaint");
+      const repMonth = byId("rep-month");
+      const repCounty = byId("rep-county");
+      const sigLocation = byId("sig-location");
 
-      byId("rep-category").innerHTML = ABUSE_CATEGORIES.map((c) => `<option value="${esc(c.id)}">${esc(c[currentLang])}</option>`).join("");
-      if (prevCat) byId("rep-category").value = prevCat;
+      const prevCat = repCategory?.value;
+      const prevFilterCat = archiveFilter?.value || "all";
+      const prevUnit = repUnit?.value;
+      const prevComp = repComplaint?.value;
+      const prevMonth = repMonth?.value;
 
-      byId("archive-filter-cat").innerHTML = `<option value="all">${currentLang === "en" ? "All abuse categories" : "Toate tipurile de abuz"}</option>` + ABUSE_CATEGORIES.map((c) => `<option value="${esc(c.id)}">${esc(c[currentLang])}</option>`).join("");
-      byId("archive-filter-cat").value = prevFilterCat;
+      if (repCategory) {
+        repCategory.innerHTML = ABUSE_CATEGORIES.map((c) => `<option value="${esc(c.id)}">${esc(c[currentLang])}</option>`).join("");
+        if (prevCat) repCategory.value = prevCat;
+      }
 
-      byId("rep-unit").innerHTML = UNIT_TYPES.map((u) => `<option value="${esc(u.id)}">${esc(u[currentLang])}</option>`).join("");
-      if (prevUnit) byId("rep-unit").value = prevUnit;
+      if (archiveFilter) {
+        archiveFilter.innerHTML = `<option value="all">${currentLang === "en" ? "All abuse categories" : "Toate tipurile de abuz"}</option>` + ABUSE_CATEGORIES.map((c) => `<option value="${esc(c.id)}">${esc(c[currentLang])}</option>`).join("");
+        archiveFilter.value = prevFilterCat;
+      }
 
-      byId("rep-complaint").innerHTML = COMPLAINT_STATUSES.map((s) => `<option value="${esc(s.id)}">${esc(s[currentLang])}</option>`).join("");
-      if (prevComp) byId("rep-complaint").value = prevComp;
+      if (repUnit) {
+        repUnit.innerHTML = UNIT_TYPES.map((u) => `<option value="${esc(u.id)}">${esc(u[currentLang])}</option>`).join("");
+        if (prevUnit) repUnit.value = prevUnit;
+      }
 
-      const mList = MONTHS[currentLang] || MONTHS.ro;
-      byId("rep-month").innerHTML = mList.map((m, idx) => `<option value="${esc(m)}" ${idx === 10 && !prevMonth ? "selected" : ""}>${esc(m)}</option>`).join("");
-      if (prevMonth && mList.includes(prevMonth)) byId("rep-month").value = prevMonth;
+      if (repComplaint) {
+        repComplaint.innerHTML = COMPLAINT_STATUSES.map((s) => `<option value="${esc(s.id)}">${esc(s[currentLang])}</option>`).join("");
+        if (prevComp) repComplaint.value = prevComp;
+      }
+
+      if (repMonth) {
+        const mList = MONTHS[currentLang] || MONTHS.ro;
+        repMonth.innerHTML = mList.map((m, idx) => `<option value="${esc(m)}" ${idx === 10 && !prevMonth ? "selected" : ""}>${esc(m)}</option>`).join("");
+        if (prevMonth && mList.includes(prevMonth)) repMonth.value = prevMonth;
+      }
 
       const countyHtml = ROMANIAN_COUNTIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-      if (!byId("rep-county").options.length) byId("rep-county").innerHTML = countyHtml;
-      if (!byId("sig-location").options.length) byId("sig-location").innerHTML = countyHtml;
+      if (repCounty && !repCounty.options.length) repCounty.innerHTML = countyHtml;
+      if (sigLocation && !sigLocation.options.length) sigLocation.innerHTML = countyHtml;
     }
 
     function applyLanguage(lang) {
@@ -1996,19 +2018,19 @@ Semnătura,
       document.querySelectorAll("[data-i18n-html]").forEach((el) => { if (dict[el.dataset.i18nHtml]) el.innerHTML = dict[el.dataset.i18nHtml]; });
       document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === currentLang));
       populateSelects();
-      setTimelineStep(activeTimelineStep);
-      renderEmergencyCards();
-      renderProtestSupport();
-      renderDosarPublic();
-      renderChannelPost();
-      renderQuoteCardCanvas();
-      renderVideos();
-      renderRights();
-      updateFormProgress();
-      updateBodycamCountdown();
-      renderStatsAndArchive();
-      renderPetitionDossier();
-      renderResources();
+      if (byId("story-timeline")) setTimelineStep(activeTimelineStep);
+      if (byId("emergency-cards")) renderEmergencyCards();
+      if (byId("protest-support-btn")) renderProtestSupport();
+      if (byId("dosar-content")) renderDosarPublic();
+      if (byId("channel-post-preview")) renderChannelPost();
+      if (byId("quote-card-preview")) renderQuoteCardCanvas();
+      if (byId("videos-grid")) renderVideos();
+      if (byId("rights-content")) renderRights();
+      if (byId("testimony-form")) updateFormProgress();
+      if (byId("bodycam-date-picker")) updateBodycamCountdown();
+      if (byId("kpi-total")) renderStatsAndArchive();
+      if (byId("petition-preview")) renderPetitionDossier();
+      if (byId("resources-grid")) renderResources();
     }
 
     /* ================= ARCHIVE, STATS & PETITION ================= */
@@ -2285,6 +2307,7 @@ ${appendix}`;
       initTabLists();
       initShareBar();
 
+      if (byId("story-timeline")) {
       // Interactive Playable Story Timeline
       const tlSteps = document.querySelectorAll("#story-timeline .tl-step");
       const stopTimelineAuto = () => {
@@ -2311,8 +2334,9 @@ ${appendix}`;
         }, 2600);
       });
 
+      }
       // Emergency Live Rights Mode
-      byId("open-emergency-btn").addEventListener("click", openEmergencyModal);
+      if (byId("open-emergency-btn")) byId("open-emergency-btn").addEventListener("click", openEmergencyModal);
       byId("open-emergency-dock").addEventListener("click", openEmergencyModal);
       byId("emergency-close-btn").addEventListener("click", closeEmergencyModal);
       byId("emergency-modal").addEventListener("click", (e) => { if (e.target === byId("emergency-modal")) closeEmergencyModal(); });
@@ -2334,6 +2358,7 @@ ${appendix}`;
         });
       });
 
+      if (byId("protest-support-btn")) {
       // Public Protest support, copy & download
       byId("protest-support-btn").addEventListener("click", () => {
         const next = !Boolean(loadJSON(STORAGE.protestSupport, false));
@@ -2353,6 +2378,8 @@ ${appendix}`;
         showToast(currentLang === "en" ? "Protest (.txt) downloaded!" : "Protestul public (.txt) a fost descărcat!");
       });
 
+      }
+      if (byId("dosar-content")) {
       // Dosar Public Tabs
       document.querySelectorAll(".dosar-tab").forEach((tab) => {
         tab.addEventListener("click", () => {
@@ -2362,6 +2389,8 @@ ${appendix}`;
         });
       });
 
+      }
+      if (byId("quote-card-preview")) {
       // 6-Channel Promotion Kit & 1080x1080 Quote Card Studio
       document.querySelectorAll(".channel-tab").forEach((tab) => {
         tab.addEventListener("click", () => {
@@ -2386,12 +2415,16 @@ ${appendix}`;
         showToast(currentLang === "en" ? "1080×1080 Quote Card PNG downloaded!" : "Cardul Citat (1080×1080 PNG) a fost descărcat!");
       });
 
+      }
+      if (byId("cinema-modal")) {
       // Cinema Modal close events
       byId("cinema-close-btn").addEventListener("click", closeCinemaModal);
       byId("cinema-modal").addEventListener("click", (e) => {
         if (e.target === byId("cinema-modal")) closeCinemaModal();
       });
 
+      }
+      if (byId("videos-grid")) {
       // Video Gallery Filters & Studio Uploader
       const uploaderDrawer = byId("video-uploader-drawer");
       const toggleUploader = (forceState) => {
@@ -2525,6 +2558,8 @@ ${appendix}`;
         showToast(currentLang === "en" ? "Video list exported & copied!" : "Lista video a fost exportată (.json) și copiată!");
       });
 
+      }
+      if (byId("download-rights-png")) {
       // Rights Tabs + PNG
       document.querySelectorAll(".rights-tab").forEach((tab) => {
         tab.addEventListener("click", () => {
@@ -2535,6 +2570,8 @@ ${appendix}`;
       });
       byId("download-rights-png").addEventListener("click", downloadRightsCardPng);
 
+      }
+      if (byId("gen-type")) {
       // 30-Day Body-Cam Countdown & Legal Template Generator
       byId("bodycam-date-picker").addEventListener("change", updateBodycamCountdown);
       ["gen-type", "gen-date", "gen-city", "gen-unit", "gen-facts"].forEach((id) => {
@@ -2551,6 +2588,8 @@ ${appendix}`;
         showToast(currentLang === "en" ? "Document .txt downloaded!" : "Documentul .txt a fost descărcat!");
       });
 
+      }
+      if (byId("testimony-form")) {
       // Testimony Form (Live Web3Forms Delivery + Progress + Quick Impact Chips)
       const tForm = byId("testimony-form");
       const summaryEl = byId("rep-summary");
@@ -2651,6 +2690,8 @@ ${appendix}`;
         tForm.hidden = false;
       });
 
+      }
+      if (byId("archive-search")) {
       // Archive Filters, Reset & Export
       ["archive-search", "archive-filter-cat", "archive-filter-source"].forEach((id) => {
         byId(id).addEventListener("input", renderStatsAndArchive);
@@ -2675,6 +2716,8 @@ ${appendix}`;
         showToast("Tabelul CSV (doar mărturii reale) a fost descărcat.");
       });
 
+      }
+      if (byId("petition-sign-form")) {
       // Petition Sign Form (Live Web3Forms Delivery)
       byId("petition-sign-form").addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -2727,7 +2770,8 @@ ${appendix}`;
       });
       byId("print-dossier-btn").addEventListener("click", () => window.print());
 
+      }
       applyLanguage("ro");
-      renderLegalPreview();
+      if (byId("gen-type")) renderLegalPreview();
     });
   })();

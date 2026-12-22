@@ -13,9 +13,21 @@ Bilingual (`RO` / `EN`) independent civic documentation and legal-rights platfor
 
 ## Project Structure
 ```text
-index.html                          Lean semantic HTML + strict CSP (<script src="js/app.js" defer>)
-css/styles.css                      Extracted stylesheet (dark-cinema theme + sample warning styles)
-js/app.js                           Interactive logic (rights cards, generators, archive, petition)
+index.html                          Homepage with hero and links to every rubric
+marturia-mea.html                   Case timeline and initiator testimony
+protest-public.html                 Public protest statement
+dosar-public.html                   Public dossier and legal questions
+videouri.html                       Video gallery and evidence uploader
+drepturi.html                       Rights guide and emergency mode
+raporteaza.html                     Anonymous testimony form
+generator-legal.html                Legal document generator
+arhiva.html                         Testimony archive and statistics
+petitie.html                        RO/EU petition and dossier
+kit-promovare.html                  Promotion kit and quote card studio
+resurse.html                        Official legal resources
+css/styles.css                      Shared stylesheet (dark-cinema theme + sample warning styles)
+js/app.js                           Interactive logic, initialized per page
+img/                                Section-specific SVG illustrations
 confidentialitate.html              GDPR Privacy Policy page (linked from forms, footer & sitemap)
 og-image.jpg                        Optimized 1200×630 Open Graph preview (132 KB)
 sapte-ore-de-teroare-la-otopeni.mp4 ASCII-named documentary clip

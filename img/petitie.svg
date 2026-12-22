@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title">
+<title id="title">Petiție</title>
+<rect width="600" height="360" rx="28" fill="#f6f4ef"/>
+<rect x="10" y="10" width="580" height="340" rx="22" fill="none" stroke="#0b111c" stroke-width="6"/>
+
+<rect x="120" y="50" width="360" height="250" rx="16" fill="#fffefa" stroke="#0b111c" stroke-width="6"/>
+<path d="M170 110h260M170 150h260M170 190h180" stroke="#5a6660" stroke-width="8" stroke-linecap="round"/>
+<path d="M170 250c40-40 80 40 120 0s80 40 120 0" fill="none" stroke="#c81e1e" stroke-width="8" stroke-linecap="round"/>
+<circle cx="450" cy="90" r="18" fill="#bd9564"/>
+<circle cx="490" cy="90" r="18" fill="#bd9564"/>
+<circle cx="470" cy="130" r="18" fill="#bd9564"/>
+
+</svg>
