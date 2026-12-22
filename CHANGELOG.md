@@ -1,5 +1,11 @@
 # Changelog — Observator Civic România
 
+## [Unreleased]
+### Accessibility & Dynamic UX
+- Added a keyboard-friendly skip link, `aria-current` navigation state, and keyboard-accessible tab lists with `aria-selected`.
+- Added focus management and focus restoration for emergency and video modals.
+- Respected `prefers-reduced-motion` for back-to-top and video-uploader scrolling, and added `aria-expanded` / `aria-controls` to the video uploader.
+
 ## [2.1.0] — 2026-12-20
 ### Legal Credibility & Transparency
 - Verified all **Legea nr. 218/2002 (rep. M.Of. 170/02.03.2020)** citations (`Art. 57 & Art. 34`, `Art. 36`, `Art. 41 & Art. 43`) and added direct clickable official source links (`legislatie.just.ro`, `eur-lex.europa.eu`, `politiaromana.ro`) + verification date (`20.12.2026`) on every rights card.
